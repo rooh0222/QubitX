@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #090d14;
+  --bg-secondary: #101722;
+  --bg-card: #151c27;
+  --bg-elevated: #1b2633;
+  --text-primary: #ffffff;
+  --text-secondary: #a5b4c5;
+  --text-muted: #718096;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --emerald: #00d4aa;
+  --teal: #14b8a6;
+  --indigo: #6366f1;
+  --quantum-gradient: linear-gradient(115deg, #00d4aa 0%, #14b8a6 45%, #6366f1 100%);
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.high-contrast {
+  --bg-main: #05070b;
+  --bg-secondary: #0b1019;
+  --bg-card: #101724;
+  --border-subtle: rgba(148, 163, 184, 0.28);
+  --text-secondary: #d2deeb;
+  --text-muted: #94a3b8;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 170, 0.4);
+}
+
+@layer utilities {
+  .bg-quantum-btn {
+    background-image: linear-gradient(115deg, #00e5b8 0%, #14b8a6 45%, #6366f1 100%);
+  }
+
+  .text-quantum-gradient {
+    background-image: linear-gradient(115deg, #00f0c2 0%, #14d8c4 42%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-quantum-aurora {
+    background:
+      radial-gradient(ellipse 65% 50% at 15% 12%, rgba(0, 212, 170, 0.16), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 88% 22%, rgba(99, 102, 241, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 50% 95%, rgba(20, 184, 166, 0.12), transparent 62%),
+      linear-gradient(180deg, #070b12 0%, #090f1a 55%, #070b12 100%);
+  }
+
+  .glass-panel {
+    background: rgba(14, 22, 35, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .gradient-border {
+    position: relative;
+    background: #151c27;
+    border-radius: 1rem;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(0, 212, 170, 0.45) 0%, rgba(20, 184, 166, 0.25) 45%, rgba(99, 102, 241, 0.45) 100%);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .quantum-card {
+    background: #151c27;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 1rem;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .quantum-card-hover:hover {
+    border-color: rgba(0, 212, 170, 0.32);
+    box-shadow: 0 12px 32px -12px rgba(0, 212, 170, 0.16);
+  }
+
+  /* Original subtle woven quantum lattice background pattern */
+  .bg-quantum-lattice {
+    background-image: url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 76 76' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M38 0L72 19V57L38 76L4 57V19L38 0Z' fill='none' stroke='%2300E5B8' stroke-opacity='0.065' stroke-width='0.95'/%3E%3Ccircle cx='38' cy='0' r='1.3' fill='%23818CF8' fill-opacity='0.18'/%3E%3Ccircle cx='38' cy='76' r='1.3' fill='%2300E5B8' fill-opacity='0.18'/%3E%3C/svg%3E");
+    background-size: 76px 76px;
+  }
+}
+
+/* Reduced motion support */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
