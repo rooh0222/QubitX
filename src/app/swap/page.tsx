@@ -37,6 +37,7 @@ import {
 } from "@/lib/blockchain/qms-chain";
 import { shortenAddress, shortenHash } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { TokenIcon, QmsNetworkIcon } from "@/components/ui/asset-icons";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/primitives";
 
 type SwapStage = "idle" | "approving" | "swapping" | "pending" | "confirmed" | "failed";
@@ -344,14 +345,36 @@ export default function SwapPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Repeat className="h-6 w-6 text-[#00D4AA]" />
+            <Repeat className="h-6 w-6 text-[#60A5FA]" />
             QMS Swap
           </h1>
           <p className="text-sm text-[#A5B4C5]">
             Live on-chain token swaps via verified <strong>QwapRouter</strong> on QMS Testnet.
           </p>
         </div>
-        <Badge variant="emerald">Live · Verified Router</Badge>
+        <Badge variant="emerald">
+          <QmsNetworkIcon size={13} />
+          Live · Verified Router
+        </Badge>
+      </div>
+
+      {/* Supported Token Logo Strip */}
+      <div className="flex flex-wrap items-center gap-2">
+        {QMS_SWAP_TOKENS.map((t) => (
+          <button
+            key={t.symbol}
+            type="button"
+            onClick={() => handleSelectIn(t.symbol)}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all ${
+              tokenInSymbol === t.symbol
+                ? "border-[#60A5FA]/70 bg-[#2563EB]/20 text-white"
+                : "border-white/10 bg-[#0E172A]/80 text-[#CBD5E1] hover:border-[#60A5FA]/40 hover:text-white"
+            }`}
+          >
+            <TokenIcon symbol={t.symbol} size={16} />
+            <span>{t.symbol}</span>
+          </button>
+        ))}
       </div>
 
       {/* Main Swap Card */}
@@ -472,7 +495,7 @@ export default function SwapPage() {
               type="button"
               onClick={handleFlip}
               aria-label="Swap token direction"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(148,163,184,0.25)] bg-[#1B2633] text-[#00D4AA] hover:bg-[#233245] hover:border-[#00D4AA]/60 transition-all shadow-lg"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(148,163,184,0.25)] bg-[#16223B] text-[#60A5FA] hover:bg-[#1E2E4F] hover:border-[#60A5FA]/60 transition-all shadow-lg"
             >
               <ArrowUpDown className="h-4 w-4" />
             </button>
@@ -513,11 +536,12 @@ export default function SwapPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-[#718096]">Route</span>
-                <span className="inline-flex items-center gap-1 font-mono text-[#00D4AA]">
+                <span className="inline-flex items-center gap-1 font-mono text-[#60A5FA]">
                   {quote.pathSymbols.map((s, idx) => (
                     <React.Fragment key={`${s}-${idx}`}>
                       {idx > 0 && <ArrowRight className="h-3 w-3 text-[#718096]" />}
-                      {s}
+                      <TokenIcon symbol={s} size={14} />
+                      <span>{s}</span>
                     </React.Fragment>
                   ))}
                 </span>
@@ -626,7 +650,7 @@ export default function SwapPage() {
       {/* Verified On-Chain Contract Metadata */}
       <Card className="p-4 text-xs space-y-2">
         <div className="flex items-center gap-2 text-white font-semibold">
-          <ShieldCheck className="h-4 w-4 text-[#00D4AA]" />
+          <ShieldCheck className="h-4 w-4 text-[#60A5FA]" />
           Verified QWAP Smart Contracts (QMS Testnet)
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
@@ -636,7 +660,7 @@ export default function SwapPage() {
               href={getExplorerAddressUrl(QWAP_CONTRACTS.router)}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+              className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
             >
               {shortenAddress(QWAP_CONTRACTS.router, 5)} <ExternalLink className="h-3 w-3" />
             </a>
@@ -647,7 +671,7 @@ export default function SwapPage() {
               href={getExplorerAddressUrl(QWAP_CONTRACTS.factory)}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+              className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
             >
               {shortenAddress(QWAP_CONTRACTS.factory, 5)} <ExternalLink className="h-3 w-3" />
             </a>
@@ -671,13 +695,8 @@ function TokenSelect({
   const token: SwapToken = QMS_SWAP_TOKENS.find((t) => t.symbol === value) ?? QMS_SWAP_TOKENS[0];
   return (
     <div className="relative shrink-0">
-      <div className="flex items-center gap-2 rounded-xl border border-[rgba(148,163,184,0.22)] bg-[#151C27] pl-2.5 pr-2 py-1.5">
-        <span
-          className="h-5 w-5 rounded-full shrink-0 flex items-center justify-center text-[9px] font-bold text-[#090D14]"
-          style={{ backgroundColor: token.accent }}
-        >
-          {token.symbol.slice(0, 2)}
-        </span>
+      <div className="flex items-center gap-2 rounded-xl border border-[rgba(148,163,184,0.22)] bg-[#151C27] pl-2 pr-2 py-1.5 hover:border-[#60A5FA]/50 transition-colors">
+        <TokenIcon symbol={token.symbol} size={22} />
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -685,7 +704,7 @@ function TokenSelect({
           className="bg-transparent text-sm font-semibold text-white focus:outline-none cursor-pointer pr-1"
         >
           {QMS_SWAP_TOKENS.map((t) => (
-            <option key={t.symbol} value={t.symbol} className="bg-[#101722] text-white">
+            <option key={t.symbol} value={t.symbol} className="bg-[#0E172A] text-white">
               {t.symbol}
             </option>
           ))}

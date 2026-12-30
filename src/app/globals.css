@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --bg-main: #090d14;
-  --bg-secondary: #101722;
-  --bg-card: #151c27;
-  --bg-elevated: #1b2633;
+  --bg-main: #04070f;
+  --bg-secondary: #0a1224;
+  --bg-card: #0e172a;
+  --bg-elevated: #16223b;
   --text-primary: #ffffff;
-  --text-secondary: #a5b4c5;
-  --text-muted: #718096;
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --emerald: #00d4aa;
-  --teal: #14b8a6;
-  --indigo: #6366f1;
-  --quantum-gradient: linear-gradient(115deg, #00d4aa 0%, #14b8a6 45%, #6366f1 100%);
+  --text-secondary: #a8b8d0;
+  --text-muted: #70829d;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --emerald: #3b82f6;
+  --teal: #60a5fa;
+  --indigo: #1d4ed8;
+  --quantum-gradient: linear-gradient(115deg, #60a5fa 0%, #3b82f6 48%, #1d4ed8 100%);
 }
 
 html,
@@ -27,15 +27,15 @@ body {
 }
 
 .high-contrast {
-  --bg-main: #05070b;
-  --bg-secondary: #0b1019;
-  --bg-card: #101724;
-  --border-subtle: rgba(148, 163, 184, 0.28);
-  --text-secondary: #d2deeb;
-  --text-muted: #94a3b8;
+  --bg-main: #02040a;
+  --bg-secondary: #070d1c;
+  --bg-card: #0b1326;
+  --border-subtle: rgba(148, 163, 184, 0.3);
+  --text-secondary: #d7e3f4;
+  --text-muted: #9eb0c9;
 }
 
-/* Custom sleek dark scrollbar */
+/* Custom sleek dark/cobalt scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -44,43 +44,92 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(96, 165, 250, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 170, 0.4);
+  background: rgba(59, 130, 246, 0.5);
+}
+
+@keyframes cobaltDrift {
+  0%, 100% {
+    background-position: 0% 50%;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: translate3d(-1.5%, -1%, 0) scale(1.03);
+  }
+}
+
+@keyframes scanPulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @layer utilities {
   .bg-quantum-btn {
-    background-image: linear-gradient(115deg, #00e5b8 0%, #14b8a6 45%, #6366f1 100%);
+    background-image: linear-gradient(115deg, #93c5fd 0%, #3b82f6 52%, #1d4ed8 100%);
   }
 
   .text-quantum-gradient {
-    background-image: linear-gradient(115deg, #00f0c2 0%, #14d8c4 42%, #818cf8 100%);
+    background-image: linear-gradient(115deg, #bfdbfe 0%, #60a5fa 45%, #2563eb 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  .text-cobalt-light-gradient {
+    background-image: linear-gradient(95deg, #93c5fd 0%, #3b82f6 55%, #1d4ed8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Video signature hero: deep obsidian black melting diagonally into electric cobalt & icy-white horizon */
+  .bg-sentry-hero {
+    background:
+      radial-gradient(ellipse 95% 70% at 88% 92%, rgba(239, 246, 255, 0.96) 0%, rgba(147, 197, 253, 0.9) 24%, rgba(59, 130, 246, 0.85) 48%, rgba(29, 78, 216, 0.55) 66%, transparent 82%),
+      radial-gradient(ellipse 72% 58% at 14% 98%, rgba(219, 234, 254, 0.95) 0%, rgba(96, 165, 250, 0.88) 28%, rgba(37, 99, 235, 0.72) 52%, transparent 78%),
+      radial-gradient(ellipse 65% 55% at 85% 42%, rgba(37, 99, 235, 0.55) 0%, rgba(29, 78, 216, 0.28) 48%, transparent 74%),
+      linear-gradient(155deg, #02040a 0%, #030712 34%, #06133a 58%, #1d4ed8 84%, #60a5fa 100%);
+  }
+
+  .bg-sentry-hero-glow {
+    background:
+      radial-gradient(circle at 68% 64%, rgba(147, 197, 253, 0.35), transparent 44%),
+      radial-gradient(circle at 26% 88%, rgba(96, 165, 250, 0.38), transparent 46%);
+    animation: cobaltDrift 14s ease-in-out infinite;
+  }
+
+  /* Video section 2: icy sky-blue top wash transitioning cleanly into soft architectural white */
+  .bg-ice-wash {
+    background:
+      linear-gradient(180deg, #98c0ff 0%, #c8dfff 14%, #e8f0fc 30%, #f4f7fc 55%, #f4f7fc 100%);
+  }
+
   .bg-quantum-aurora {
     background:
-      radial-gradient(ellipse 65% 50% at 15% 12%, rgba(0, 212, 170, 0.16), transparent 60%),
-      radial-gradient(ellipse 55% 45% at 88% 22%, rgba(99, 102, 241, 0.18), transparent 60%),
-      radial-gradient(ellipse 60% 45% at 50% 95%, rgba(20, 184, 166, 0.12), transparent 62%),
-      linear-gradient(180deg, #070b12 0%, #090f1a 55%, #070b12 100%);
+      radial-gradient(ellipse 70% 52% at 12% 10%, rgba(37, 99, 235, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 48% at 90% 18%, rgba(96, 165, 250, 0.14), transparent 58%),
+      radial-gradient(ellipse 70% 46% at 50% 100%, rgba(29, 78, 216, 0.22), transparent 64%),
+      linear-gradient(180deg, #03060f 0%, #060d1f 55%, #040813 100%);
   }
 
   .glass-panel {
-    background: rgba(14, 22, 35, 0.72);
+    background: rgba(11, 19, 38, 0.72);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    border: 1px solid rgba(148, 163, 184, 0.18);
   }
 
   .gradient-border {
     position: relative;
-    background: #151c27;
+    background: #0e172a;
     border-radius: 1rem;
   }
 
@@ -90,7 +139,7 @@ body {
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(115deg, rgba(0, 212, 170, 0.45) 0%, rgba(20, 184, 166, 0.25) 45%, rgba(99, 102, 241, 0.45) 100%);
+    background: linear-gradient(120deg, rgba(147, 197, 253, 0.45) 0%, rgba(59, 130, 246, 0.35) 50%, rgba(29, 78, 216, 0.5) 100%);
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -100,21 +149,30 @@ body {
   }
 
   .quantum-card {
-    background: #151c27;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: #0e172a;
+    border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 1rem;
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .quantum-card-hover:hover {
-    border-color: rgba(0, 212, 170, 0.32);
-    box-shadow: 0 12px 32px -12px rgba(0, 212, 170, 0.16);
+    border-color: rgba(96, 165, 250, 0.42);
+    box-shadow: 0 12px 32px -12px rgba(37, 99, 235, 0.28);
   }
 
-  /* Original subtle woven quantum lattice background pattern */
+  /* Subtle diagonal architectural grid echoing the video */
   .bg-quantum-lattice {
-    background-image: url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 76 76' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M38 0L72 19V57L38 76L4 57V19L38 0Z' fill='none' stroke='%2300E5B8' stroke-opacity='0.065' stroke-width='0.95'/%3E%3Ccircle cx='38' cy='0' r='1.3' fill='%23818CF8' fill-opacity='0.18'/%3E%3Ccircle cx='38' cy='76' r='1.3' fill='%2300E5B8' fill-opacity='0.18'/%3E%3C/svg%3E");
-    background-size: 76px 76px;
+    background-image:
+      linear-gradient(to right, rgba(96, 165, 250, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(96, 165, 250, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .hero-iso-grid {
+    background-image:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+      linear-gradient(45deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 }
 

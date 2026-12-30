@@ -66,8 +66,8 @@ export function Badge({
   className?: string;
 }) {
   const styles: Record<string, string> = {
-    default: "bg-[#1B2633] text-[#A5B4C5] border-[rgba(148,163,184,0.18)]",
-    emerald: "bg-[#00D4AA]/12 text-[#00D4AA] border-[#00D4AA]/30",
+    default: "bg-[#16223B] text-[#A8B8D0] border-[rgba(148,163,184,0.2)]",
+    emerald: "bg-[#3B82F6]/14 text-[#93C5FD] border-[#60A5FA]/35",
     success: "bg-[#10B981]/12 text-[#34D399] border-[#10B981]/30",
     warning: "bg-[#F59E0B]/12 text-[#FBBF24] border-[#F59E0B]/30",
     error: "bg-[#EF4444]/12 text-[#FCA5A5] border-[#EF4444]/30",

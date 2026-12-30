@@ -5,7 +5,6 @@ import { useSendTransaction, useWaitForTransactionReceipt, useWriteContract } fr
 import { formatUnits, parseEther, parseUnits, type Address, type Hash } from "viem";
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   ExternalLink,
   Loader2,
@@ -32,6 +31,7 @@ import {
 import { QMS_TESTNET_CHAIN_ID, getExplorerTxUrl } from "@/lib/blockchain/qms-chain";
 import { formatQms, shortenAddress, shortenHash } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { TokenIcon } from "@/components/ui/asset-icons";
 import { Badge, Input } from "@/components/ui/primitives";
 
 /* ============================================================================
@@ -195,8 +195,8 @@ export function InlineSendCard({
   return (
     <div className="mt-3 rounded-2xl border border-[#00D4AA]/30 bg-[#0A1019] p-4 text-xs space-y-3">
       <div className="flex items-center justify-between">
-        <span className="font-semibold text-white flex items-center gap-1.5">
-          <ArrowUpRight className="h-4 w-4 text-[#00D4AA]" />
+        <span className="font-semibold text-white flex items-center gap-2">
+          <TokenIcon symbol="QMS" size={18} />
           Send QMS
         </span>
         <Badge
@@ -620,41 +620,47 @@ export function InlineSwapCard({
               }}
               className="w-full bg-transparent font-mono text-base font-bold text-white focus:outline-none"
             />
-            <select
-              value={fromSym}
-              onChange={(e) => {
-                const v = e.target.value;
-                if (v === toSym) setToSym(fromSym);
-                setFromSym(v);
-              }}
-              className="rounded-lg bg-[#0A1019] border border-[rgba(148,163,184,0.2)] px-2 py-1 text-xs font-semibold text-white"
-            >
-              {QMS_SWAP_TOKENS.map((t) => (
-                <option key={t.symbol} value={t.symbol}>{t.symbol}</option>
-              ))}
-            </select>
+            <div className="flex items-center gap-1.5 rounded-lg bg-[#0A1019] border border-[rgba(148,163,184,0.2)] pl-1.5 pr-1 py-1 shrink-0">
+              <TokenIcon symbol={fromSym} size={16} />
+              <select
+                value={fromSym}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (v === toSym) setToSym(fromSym);
+                  setFromSym(v);
+                }}
+                className="bg-transparent text-xs font-semibold text-white focus:outline-none"
+              >
+                {QMS_SWAP_TOKENS.map((t) => (
+                  <option key={t.symbol} value={t.symbol} className="bg-[#0E172A]">{t.symbol}</option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
         <div className="rounded-xl bg-[#101927] p-2.5 space-y-1">
           <div className="text-[10px] text-[#64748B]">Receive (Est.)</div>
           <div className="flex items-center gap-2">
-            <div className="w-full font-mono text-base font-bold text-[#00D4AA] truncate">
+            <div className="w-full font-mono text-base font-bold text-[#60A5FA] truncate">
               {quoteLoading ? "…" : outShort}
             </div>
-            <select
-              value={toSym}
-              onChange={(e) => {
-                const v = e.target.value;
-                if (v === fromSym) setFromSym(toSym);
-                setToSym(v);
-              }}
-              className="rounded-lg bg-[#0A1019] border border-[rgba(148,163,184,0.2)] px-2 py-1 text-xs font-semibold text-white"
-            >
-              {QMS_SWAP_TOKENS.map((t) => (
-                <option key={t.symbol} value={t.symbol}>{t.symbol}</option>
-              ))}
-            </select>
+            <div className="flex items-center gap-1.5 rounded-lg bg-[#0A1019] border border-[rgba(148,163,184,0.2)] pl-1.5 pr-1 py-1 shrink-0">
+              <TokenIcon symbol={toSym} size={16} />
+              <select
+                value={toSym}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (v === fromSym) setFromSym(toSym);
+                  setToSym(v);
+                }}
+                className="bg-transparent text-xs font-semibold text-white focus:outline-none"
+              >
+                {QMS_SWAP_TOKENS.map((t) => (
+                  <option key={t.symbol} value={t.symbol} className="bg-[#0E172A]">{t.symbol}</option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
       </div>

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070B12",
+  themeColor: "#04070F",
   width: "device-width",
   initialScale: 1,
 };
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
-      <body className="font-sans antialiased bg-[#070B12] text-white">
+      <body className="font-sans antialiased bg-[#04070F] text-white">
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>

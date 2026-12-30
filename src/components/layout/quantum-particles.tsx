@@ -26,7 +26,11 @@ export function QuantumParticles() {
     let rafId = 0;
     let width = 0;
     let height = 0;
-    const colors = ["rgba(0,212,170,0.28)", "rgba(20,184,166,0.24)", "rgba(99,102,241,0.26)"];
+    const colors = [
+      "rgba(96,165,250,0.34)",
+      "rgba(59,130,246,0.28)",
+      "rgba(191,219,254,0.26)",
+    ];
 
     const resize = () => {
       width = canvas.width = window.innerWidth;
@@ -35,13 +39,13 @@ export function QuantumParticles() {
     resize();
     window.addEventListener("resize", resize);
 
-    const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 52)));
+    const count = Math.min(32, Math.max(14, Math.floor(window.innerWidth / 56)));
     const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: (Math.random() - 0.5) * 0.22,
-      r: 1.1 + Math.random() * 1.4,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: (Math.random() - 0.5) * 0.2,
+      r: 1.0 + Math.random() * 1.4,
       color: colors[i % colors.length],
     }));
 
@@ -67,12 +71,12 @@ export function QuantumParticles() {
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 19_000) {
-            const alpha = (1 - distSq / 19_000) * 0.09;
+          if (distSq < 18_000) {
+            const alpha = (1 - distSq / 18_000) * 0.085;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(0, 212, 170, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
@@ -96,7 +100,7 @@ export function QuantumParticles() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-70"
+      className="pointer-events-none fixed inset-0 z-0 opacity-65"
     />
   );
 }

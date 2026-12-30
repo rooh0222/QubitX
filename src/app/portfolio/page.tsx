@@ -10,6 +10,7 @@ import { QMS_TESTNET_CHAIN_ID, getExplorerAddressUrl } from "@/lib/blockchain/qm
 import { formatQms, shortenAddress } from "@/lib/utils";
 import { ConnectWalletButton } from "@/components/wallet/wallet-controls";
 import { Button } from "@/components/ui/button";
+import { TokenIcon } from "@/components/ui/asset-icons";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton } from "@/components/ui/primitives";
 
 export default function PortfolioPage() {
@@ -86,9 +87,7 @@ export default function PortfolioPage() {
                     <tr>
                       <td className="py-4 pr-3">
                         <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-quantum-btn text-[11px] font-bold text-[#061014]">
-                            Q
-                          </div>
+                          <TokenIcon symbol="QMS" size={32} />
                           <div>
                             <div className="font-semibold text-white">QMS</div>
                             <div className="text-[11px] text-[#718096]">Native Gas Token</div>
@@ -118,8 +117,13 @@ export default function PortfolioPage() {
                       tokenQuery.data?.tokens.map((t) => (
                         <tr key={t.address}>
                           <td className="py-3.5 pr-3">
-                            <div className="font-semibold text-white">{t.symbol}</div>
-                            <div className="text-[11px] text-[#718096]">{t.name}</div>
+                            <div className="flex items-center gap-2.5">
+                              <TokenIcon symbol={t.symbol} size={28} />
+                              <div>
+                                <div className="font-semibold text-white">{t.symbol}</div>
+                                <div className="text-[11px] text-[#718096]">{t.name}</div>
+                              </div>
+                            </div>
                           </td>
                           <td className="py-3.5 px-3 font-mono">
                             <a

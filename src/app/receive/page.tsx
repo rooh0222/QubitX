@@ -7,6 +7,7 @@ import { useQmsWallet } from "@/hooks/use-qms";
 import { QMS_OFFICIAL_ENDPOINTS, QMS_TESTNET_CHAIN_ID } from "@/lib/blockchain/qms-chain";
 import { ConnectWalletButton } from "@/components/wallet/wallet-controls";
 import { Button } from "@/components/ui/button";
+import { QmsNetworkIcon, TokenIcon } from "@/components/ui/asset-icons";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/primitives";
 
 export default function ReceivePage() {
@@ -42,8 +43,11 @@ export default function ReceivePage() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Receive QMS</h1>
-        <p className="text-sm text-[#A5B4C5]">
+        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <TokenIcon symbol="QMS" size={26} />
+          Receive QMS
+        </h1>
+        <p className="text-sm text-[#A5B4C5] mt-1">
           Scan or copy your address to receive native QMS on QMS Testnet (Chain ID {QMS_TESTNET_CHAIN_ID}).
         </p>
       </div>
@@ -64,7 +68,10 @@ export default function ReceivePage() {
       ) : (
         <Card>
           <CardHeader className="items-center text-center">
-            <Badge variant="emerald">QMS Testnet Only · Chain ID {QMS_TESTNET_CHAIN_ID}</Badge>
+            <Badge variant="emerald">
+              <QmsNetworkIcon size={13} />
+              QMS Testnet Only · Chain ID {QMS_TESTNET_CHAIN_ID}
+            </Badge>
             <CardTitle className="mt-2">Your Receiving Address</CardTitle>
             <CardDescription>
               Only send QMS Testnet assets to this address. Never send mainnet funds to a testnet address unless you control it.

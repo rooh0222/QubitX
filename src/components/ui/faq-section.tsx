@@ -23,8 +23,8 @@ const FAQ_ITEMS: FaqItem[] = [
     q: "Are swaps on QubitX real on-chain transactions?",
     a: (
       <>
-        Yes. Both <code className="font-mono text-[#00D4AA]">/swap</code> and the inline chat swap card route through the verified{" "}
-        <strong>QwapRouter</strong> contract (<code className="font-mono text-[#CBD5E1]">0x59Ca6…f1cb1</code>) on QMS Testnet, supporting{" "}
+        Yes. Both <code className="rounded bg-[#EFF6FF] px-1.5 py-0.5 font-mono text-[#1D4ED8]">/swap</code> and the inline chat swap card route through the verified{" "}
+        <strong>QwapRouter</strong> contract (<code className="rounded bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[#334155]">0x59Ca6…f1cb1</code>) on QMS Testnet, supporting{" "}
         <strong>QMS, WQMS, USDC, USDT, WETH, and WBTC</strong> with adjustable slippage and receipt verification.
       </>
     ),
@@ -50,7 +50,7 @@ const FAQ_ITEMS: FaqItem[] = [
           href={QMS_OFFICIAL_ENDPOINTS.faucetUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+          className="text-[#2563EB] font-medium hover:underline inline-flex items-center gap-1"
         >
           QMS Testnet Faucet <ExternalLink className="h-3 w-3" />
         </a>
@@ -68,51 +68,58 @@ export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-24 space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          Frequently asked questions
-        </h2>
-        <p className="text-sm text-[#94A3B8]">
-          Straight answers about security, live swaps, Qubit AI, and QMS Testnet.
-        </p>
-      </div>
+    <section
+      id="faq"
+      className="scroll-mt-20 bg-[#F4F7FC] text-[#0B1220] border-t border-[#DCE6F2]"
+    >
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl space-y-8">
+          <div className="text-center space-y-2">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0B1220]">
+              Frequently asked questions
+            </h2>
+            <p className="text-sm text-[#64748B]">
+              Straight answers about security, live swaps, Qubit AI, and QMS Testnet.
+            </p>
+          </div>
 
-      <div className="mx-auto max-w-3xl space-y-2.5">
-        {FAQ_ITEMS.map((item, idx) => {
-          const isOpen = openIdx === idx;
-          return (
-            <div
-              key={item.q}
-              className={cn(
-                "rounded-2xl border transition-colors bg-[#0E1623]/85 backdrop-blur-md overflow-hidden",
-                isOpen
-                  ? "border-[#00D4AA]/35"
-                  : "border-[rgba(148,163,184,0.14)] hover:border-[rgba(148,163,184,0.28)]"
-              )}
-            >
-              <button
-                type="button"
-                onClick={() => setOpenIdx(isOpen ? null : idx)}
-                aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm sm:text-[15px] font-semibold text-white"
-              >
-                <span>{item.q}</span>
-                <ChevronDown
+          <div className="space-y-2.5">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <div
+                  key={item.q}
                   className={cn(
-                    "h-4 w-4 shrink-0 text-[#00D4AA] transition-transform duration-200",
-                    isOpen && "rotate-180"
+                    "rounded-2xl border bg-white transition-all overflow-hidden",
+                    isOpen
+                      ? "border-[#93C5FD] shadow-[0_12px_32px_-20px_rgba(37,99,235,0.35)]"
+                      : "border-[#E2E8F0] hover:border-[#CBD5E1]"
                   )}
-                />
-              </button>
-              {isOpen && (
-                <div className="px-5 pb-4 text-xs sm:text-[13px] leading-relaxed text-[#A5B4C5] border-t border-[rgba(148,163,184,0.08)] pt-3">
-                  {item.a}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm sm:text-[15px] font-semibold text-[#0B1220]"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      className={cn(
+                        "h-4 w-4 shrink-0 text-[#2563EB] transition-transform duration-200",
+                        isOpen && "rotate-180"
+                      )}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-xs sm:text-[13.5px] leading-relaxed text-[#475569] border-t border-[#F1F5F9] pt-3">
+                      {item.a}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          );
-        })}
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

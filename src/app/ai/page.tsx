@@ -27,6 +27,7 @@ import { CIRCUIT_PRESETS, simulateCircuit } from "@/lib/quantum/simulator";
 import { createId, formatQms, shortenAddress, shortenHash } from "@/lib/utils";
 import type { AIMessage, ExplorerTransaction } from "@/types";
 import { QubitXLogo } from "@/components/ui/qubitx-logo";
+import { TokenIcon } from "@/components/ui/asset-icons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/primitives";
 import {
@@ -649,9 +650,12 @@ export default function QubitAiPage() {
                         className="rounded-2xl border border-[#00D4AA]/28 bg-[#0A1019] p-4 text-xs space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <div>
-                            <span className="text-sm font-bold text-white">{coin.name}</span>{" "}
-                            <span className="font-mono text-[#7D8EA3]">({coin.symbol})</span>
+                          <div className="flex items-center gap-2.5">
+                            <TokenIcon symbol={coin.symbol} size={26} />
+                            <div>
+                              <span className="text-sm font-bold text-white">{coin.name}</span>{" "}
+                              <span className="font-mono text-[#7D8EA3]">({coin.symbol})</span>
+                            </div>
                           </div>
                           {coin.change24h !== null && (
                             <Badge variant={pos ? "success" : "error"}>
@@ -687,12 +691,18 @@ export default function QubitAiPage() {
               {m.portfolioWidget && (
                 <div className="mt-3 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#0A1019] p-3.5 text-xs space-y-2">
                   <div className="flex items-center justify-between py-1 border-b border-[rgba(148,163,184,0.1)]">
-                    <span className="font-semibold text-white">QMS (Native)</span>
-                    <span className="font-mono font-bold text-[#00D4AA]">{m.portfolioWidget.nativeQms} QMS</span>
+                    <span className="inline-flex items-center gap-2 font-semibold text-white">
+                      <TokenIcon symbol="QMS" size={18} />
+                      QMS (Native)
+                    </span>
+                    <span className="font-mono font-bold text-[#60A5FA]">{m.portfolioWidget.nativeQms} QMS</span>
                   </div>
                   {m.portfolioWidget.tokens.map((t) => (
                     <div key={t.address} className="flex items-center justify-between py-1">
-                      <span className="text-[#CBD5E1]">{t.symbol}</span>
+                      <span className="inline-flex items-center gap-2 text-[#CBD5E1]">
+                        <TokenIcon symbol={t.symbol} size={18} />
+                        {t.symbol}
+                      </span>
                       <span className="font-mono text-white">{t.formatted} {t.symbol}</span>
                     </div>
                   ))}

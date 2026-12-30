@@ -22,6 +22,7 @@ import {
 import { formatQms } from "@/lib/utils";
 import { ConnectWalletButton } from "@/components/wallet/wallet-controls";
 import { Button } from "@/components/ui/button";
+import { QmsNetworkIcon, TokenIcon, WalletLogoIcon } from "@/components/ui/asset-icons";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/primitives";
 
 export default function WalletPage() {
@@ -90,11 +91,15 @@ export default function WalletPage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Badge variant={wallet.isWrongNetwork ? "warning" : "emerald"}>
+                    <QmsNetworkIcon size={13} />
                     {wallet.isWrongNetwork
                       ? `Wrong Network (${wallet.activeChainId})`
                       : `QMS Testnet (${QMS_TESTNET_CHAIN_ID})`}
                   </Badge>
-                  <Badge>{wallet.connectorName ?? "Injected Wallet"}</Badge>
+                  <Badge>
+                    <WalletLogoIcon name={wallet.connectorName} size={13} />
+                    {wallet.connectorName ?? "Injected Wallet"}
+                  </Badge>
                 </div>
                 {wallet.balanceUpdatedAt && (
                   <span className="text-[11px] text-[#718096]">
@@ -105,9 +110,12 @@ export default function WalletPage() {
 
               <div>
                 <p className="text-xs text-[#A5B4C5]">Native Balance</p>
-                <div className="text-3xl sm:text-4xl font-bold font-mono text-white mt-1">
-                  {formatQms(wallet.balanceWei, 6)}{" "}
-                  <span className="text-lg font-sans font-semibold text-[#00D4AA]">QMS</span>
+                <div className="flex items-center gap-3 text-3xl sm:text-4xl font-bold font-mono text-white mt-1.5">
+                  <TokenIcon symbol="QMS" size={34} />
+                  <span>
+                    {formatQms(wallet.balanceWei, 6)}{" "}
+                    <span className="text-lg font-sans font-semibold text-[#60A5FA]">QMS</span>
+                  </span>
                 </div>
                 {wallet.balanceError && (
                   <p className="text-xs text-[#FCA5A5] mt-1">{wallet.balanceError}</p>

@@ -20,6 +20,7 @@ import { estimateNativeTransferGas } from "@/lib/blockchain/explorer";
 import { QMS_TESTNET_CHAIN_ID, getExplorerTxUrl } from "@/lib/blockchain/qms-chain";
 import { formatQms, shortenAddress, shortenHash } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { TokenIcon } from "@/components/ui/asset-icons";
 import {
   Badge,
   Card,
@@ -205,8 +206,11 @@ export default function SendPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Send QMS</h1>
-        <p className="text-sm text-[#A5B4C5]">
+        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <TokenIcon symbol="QMS" size={26} />
+          Send QMS
+        </h1>
+        <p className="text-sm text-[#A5B4C5] mt-1">
           Validated native transfer on QMS Testnet (Chain ID {QMS_TESTNET_CHAIN_ID}). Receipt verified before reporting success.
         </p>
       </div>
@@ -368,7 +372,8 @@ export default function SendPage() {
                 </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-[#718096]">Amount</span>
-                  <span className="font-mono font-bold text-[#00D4AA] text-sm">
+                  <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#60A5FA] text-sm">
+                    <TokenIcon symbol="QMS" size={16} />
                     {previewData.amount} QMS
                   </span>
                 </div>
