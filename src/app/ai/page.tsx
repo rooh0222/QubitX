@@ -80,7 +80,7 @@ function FormattedCopy({ text }: { text: string }) {
         const parts = clean.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
         return (
           <p key={i} className={isBullet ? "pl-4 relative" : ""}>
-            {isBullet && <span className="absolute left-0 top-0 text-[#00D4AA]">•</span>}
+            {isBullet && <span className="absolute left-0 top-0 text-[#60A5FA]">•</span>}
             {parts.map((seg, j) => {
               if (seg.startsWith("**") && seg.endsWith("**")) {
                 return (
@@ -91,7 +91,7 @@ function FormattedCopy({ text }: { text: string }) {
               }
               if (seg.startsWith("`") && seg.endsWith("`")) {
                 return (
-                  <code key={j} className="rounded bg-[#070B12] px-1.5 py-0.5 font-mono text-xs text-[#00D4AA]">
+                  <code key={j} className="rounded bg-[#04070F] px-1.5 py-0.5 font-mono text-xs text-[#60A5FA]">
                     {seg.slice(1, -1)}
                   </code>
                 );
@@ -588,7 +588,7 @@ export default function QubitAiPage() {
   };
 
   return (
-    <div className="mx-auto flex h-[calc(100vh-5rem)] max-w-4xl flex-col px-4 sm:px-6">
+    <div className="mx-auto flex h-[calc(100vh-4rem)] max-w-4xl flex-col px-4 sm:px-6">
       {/* Scrollable Chat Canvas */}
       <div className="flex-1 overflow-y-auto py-6 space-y-5 pr-1">
         {messages.map((m) => (
@@ -605,8 +605,8 @@ export default function QubitAiPage() {
             <div
               className={`group relative max-w-[90%] sm:max-w-[80%] rounded-2xl ${
                 m.role === "user"
-                  ? "bg-quantum-btn px-5 py-3 text-[#051014] text-sm font-semibold shadow-glow-emerald"
-                  : "border border-[rgba(148,163,184,0.16)] bg-[#0E1623]/90 pl-5 pr-10 py-3.5 backdrop-blur-md"
+                  ? "bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] px-5 py-3 text-white text-sm font-semibold shadow-[0_10px_28px_-10px_rgba(37,99,235,0.65)]"
+                  : "border border-[rgba(148,163,184,0.16)] bg-[#091326]/90 pl-5 pr-10 py-3.5 backdrop-blur-md"
               }`}
             >
               {m.role === "assistant" && (
@@ -647,7 +647,7 @@ export default function QubitAiPage() {
                     return (
                       <div
                         key={coin.symbol}
-                        className="rounded-2xl border border-[#00D4AA]/28 bg-[#0A1019] p-4 text-xs space-y-1.5"
+                        className="rounded-2xl border border-[#60A5FA]/30 bg-[#050B16] p-4 text-xs space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5">
@@ -664,7 +664,7 @@ export default function QubitAiPage() {
                           )}
                         </div>
                         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono">
-                          <span className="text-xl font-bold text-[#00D4AA]">
+                          <span className="text-xl font-bold text-[#60A5FA]">
                             {coin.usd !== null
                               ? `$${coin.usd >= 1 ? coin.usd.toLocaleString("en-US", { maximumFractionDigits: 2 }) : coin.usd.toFixed(6)}`
                               : "Unavailable"}
@@ -689,7 +689,7 @@ export default function QubitAiPage() {
               )}
 
               {m.portfolioWidget && (
-                <div className="mt-3 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#0A1019] p-3.5 text-xs space-y-2">
+                <div className="mt-3 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#050B16] p-3.5 text-xs space-y-2">
                   <div className="flex items-center justify-between py-1 border-b border-[rgba(148,163,184,0.1)]">
                     <span className="inline-flex items-center gap-2 font-semibold text-white">
                       <TokenIcon symbol="QMS" size={18} />
@@ -713,7 +713,7 @@ export default function QubitAiPage() {
               )}
 
               {m.txListWidget && (
-                <div className="mt-3 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#0A1019] p-3 text-xs divide-y divide-[rgba(148,163,184,0.08)]">
+                <div className="mt-3 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#050B16] p-3 text-xs divide-y divide-[rgba(148,163,184,0.08)]">
                   {m.txListWidget.map((tx) => {
                     const isOut = tx.from.toLowerCase() === wallet.address?.toLowerCase();
                     return (
@@ -728,7 +728,7 @@ export default function QubitAiPage() {
                           <Badge variant={tx.status === "success" ? "success" : tx.status === "failed" ? "error" : "default"}>
                             {tx.status}
                           </Badge>
-                          <a href={getExplorerTxUrl(tx.hash)} target="_blank" rel="noopener noreferrer" className="text-[#00D4AA] hover:underline">
+                          <a href={getExplorerTxUrl(tx.hash)} target="_blank" rel="noopener noreferrer" className="text-[#60A5FA] hover:underline">
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         </div>
@@ -739,9 +739,9 @@ export default function QubitAiPage() {
               )}
 
               {m.contactsWidget && (
-                <div className="mt-3 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#0A1019] p-3 text-xs space-y-2">
+                <div className="mt-3 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#050B16] p-3 text-xs space-y-2">
                   {contacts.map((c) => (
-                    <div key={c.id} className="flex items-center justify-between gap-2 rounded-xl bg-[#101927] px-3 py-2">
+                    <div key={c.id} className="flex items-center justify-between gap-2 rounded-xl bg-[#0A1428] px-3 py-2">
                       <div className="min-w-0">
                         <div className="font-semibold text-white truncate">{c.name}</div>
                         <div className="font-mono text-[10px] text-[#94A3B8] truncate">{shortenAddress(c.address, 6)}</div>
@@ -759,14 +759,14 @@ export default function QubitAiPage() {
               )}
 
               {m.circuitSummary && (
-                <div className="mt-3 rounded-xl bg-[#0A1019] border border-[rgba(148,163,184,0.14)] p-3 space-y-1.5">
+                <div className="mt-3 rounded-xl bg-[#050B16] border border-[rgba(148,163,184,0.14)] p-3 space-y-1.5">
                   {m.circuitSummary.probabilities.map((p) => (
                     <div key={p.label} className="space-y-0.5">
                       <div className="flex justify-between text-[11px] font-mono text-[#94A3B8]">
                         <span>{p.label}</span>
-                        <span className="text-[#00D4AA]">{(p.probability * 100).toFixed(1)}%</span>
+                        <span className="text-[#60A5FA]">{(p.probability * 100).toFixed(1)}%</span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-[#1B2633] overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-[#13223D] overflow-hidden">
                         <div className="h-full bg-quantum-btn rounded-full" style={{ width: `${p.probability * 100}%` }} />
                       </div>
                     </div>
@@ -776,7 +776,7 @@ export default function QubitAiPage() {
 
               {m.linkAction && (
                 <div className="mt-3 pt-2 border-t border-[rgba(148,163,184,0.1)]">
-                  <Link href={m.linkAction.href} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00D4AA] hover:underline">
+                  <Link href={m.linkAction.href} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#60A5FA] hover:underline">
                     {m.linkAction.label} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -787,7 +787,7 @@ export default function QubitAiPage() {
 
         {busy && (
           <div className="flex items-center gap-2.5 text-xs text-[#94A3B8] pl-11">
-            <Loader2 className="h-4 w-4 animate-spin text-[#00D4AA]" />
+            <Loader2 className="h-4 w-4 animate-spin text-[#60A5FA]" />
             <span>Working on it…</span>
           </div>
         )}
@@ -802,7 +802,7 @@ export default function QubitAiPage() {
               key={chip.label}
               type="button"
               onClick={() => handleSend(chip.prompt)}
-              className="rounded-full border border-[rgba(148,163,184,0.18)] bg-[#0E1623]/90 px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1] hover:border-[#00D4AA]/55 hover:text-white hover:bg-[#152033] transition-all"
+              className="rounded-full border border-[rgba(148,163,184,0.18)] bg-[#091326]/90 px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1] hover:border-[#60A5FA]/55 hover:text-white hover:bg-[#10203E] transition-all"
             >
               {chip.label}
             </button>
@@ -817,7 +817,7 @@ export default function QubitAiPage() {
                   window.localStorage.removeItem("qubitx.ai_page_history.v1");
                 }
               }}
-              className="inline-flex items-center gap-1 rounded-full border border-[rgba(148,163,184,0.14)] px-3 py-1.5 text-[11px] text-[#718096] hover:text-[#FCA5A5] hover:border-[#EF4444]/40 transition-colors"
+              className="inline-flex items-center gap-1 rounded-full border border-[rgba(148,163,184,0.14)] px-3 py-1.5 text-[11px] text-[#7589A6] hover:text-[#FCA5A5] hover:border-[#EF4444]/40 transition-colors"
             >
               <Trash2 className="h-3 w-3" /> Clear
             </button>
@@ -832,7 +832,7 @@ export default function QubitAiPage() {
           className="flex items-center gap-3"
         >
           <div className="relative flex-1">
-            <Sparkles className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#00D4AA]/70" />
+            <Sparkles className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#60A5FA]/70" />
             <input
               type="text"
               value={input}
@@ -843,7 +843,7 @@ export default function QubitAiPage() {
                   : "Tell Qubit AI what to do… e.g. Send 0.1 QMS to Alice or Swap 1 QMS for USDC"
               }
               aria-label="Command Qubit AI"
-              className="h-12 w-full rounded-2xl border border-[rgba(148,163,184,0.2)] bg-[#0E1623]/95 pl-11 pr-4 py-3 text-sm text-white placeholder:text-[#64748B] focus:border-[#00D4AA]/60 focus:outline-none focus:ring-2 focus:ring-[#00D4AA]/20 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+              className="h-12 w-full rounded-2xl border border-[rgba(148,163,184,0.2)] bg-[#091326]/95 pl-11 pr-4 py-3 text-sm text-white placeholder:text-[#64748B] focus:border-[#60A5FA]/60 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/20 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
             />
           </div>
           <Button
@@ -851,7 +851,7 @@ export default function QubitAiPage() {
             size="icon"
             disabled={!input.trim() || busy}
             aria-label="Send command"
-            className="h-12 w-12 shrink-0 rounded-full shadow-[0_0_24px_rgba(0,229,184,0.4)]"
+            className="h-12 w-12 shrink-0 rounded-full shadow-[0_10px_28px_rgba(37,99,235,0.5)]"
           >
             <Send className="h-5 w-5" />
           </Button>

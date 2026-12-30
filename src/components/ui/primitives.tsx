@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl bg-[#151C27] border border-[rgba(148,163,184,0.14)] shadow-[0_8px_32px_rgba(0,0,0,0.28)]",
+        "rounded-2xl bg-[#081122]/85 backdrop-blur-md border border-[rgba(147,197,253,0.16)] shadow-[0_16px_44px_-22px_rgba(2,6,23,0.8)]",
         className
       )}
       {...props}
@@ -34,7 +34,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-base font-semibold tracking-tight text-white", className)}
+      className={cn("text-base font-semibold tracking-[-0.02em] text-white", className)}
       {...props}
     />
   );
@@ -45,7 +45,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn("text-xs text-[#A5B4C5] leading-relaxed", className)} {...props} />
+    <p className={cn("text-xs text-[#94A8C4] leading-relaxed", className)} {...props} />
   );
 }
 
@@ -66,12 +66,12 @@ export function Badge({
   className?: string;
 }) {
   const styles: Record<string, string> = {
-    default: "bg-[#16223B] text-[#A8B8D0] border-[rgba(148,163,184,0.2)]",
-    emerald: "bg-[#3B82F6]/14 text-[#93C5FD] border-[#60A5FA]/35",
-    success: "bg-[#10B981]/12 text-[#34D399] border-[#10B981]/30",
-    warning: "bg-[#F59E0B]/12 text-[#FBBF24] border-[#F59E0B]/30",
-    error: "bg-[#EF4444]/12 text-[#FCA5A5] border-[#EF4444]/30",
-    indigo: "bg-[#6366F1]/14 text-[#A5B4FC] border-[#6366F1]/32",
+    default: "bg-[#111E36] text-[#B8C7DC] border-[rgba(147,197,253,0.2)]",
+    emerald: "bg-[#2563EB]/20 text-[#93C5FD] border-[#60A5FA]/35",
+    success: "bg-[#10B981]/15 text-[#6EE7B7] border-[#10B981]/30",
+    warning: "bg-[#F59E0B]/15 text-[#FCD34D] border-[#F59E0B]/30",
+    error: "bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/30",
+    indigo: "bg-[#6366F1]/15 text-[#C7D2FE] border-[#818CF8]/30",
   };
   return (
     <span
@@ -90,7 +90,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-lg bg-[#1B2633]/80",
+        "animate-pulse rounded-lg bg-[#13223D]/80",
         className
       )}
     />
@@ -104,7 +104,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "h-10 w-full rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.18)] px-3.5 text-sm text-white placeholder:text-[#718096] focus:border-[#00D4AA]/60 focus:outline-none focus:ring-2 focus:ring-[#00D4AA]/20 transition-colors disabled:opacity-50",
+      "h-10 w-full rounded-xl bg-[#050B16] border border-[rgba(147,197,253,0.2)] px-3.5 text-sm text-white placeholder:text-[#64748B] focus:border-[#60A5FA]/70 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20 transition-colors disabled:opacity-50",
       className
     )}
     {...props}
@@ -119,7 +119,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "w-full rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.18)] px-3.5 py-2.5 text-sm text-white placeholder:text-[#718096] focus:border-[#00D4AA]/60 focus:outline-none focus:ring-2 focus:ring-[#00D4AA]/20 transition-colors disabled:opacity-50",
+      "w-full rounded-xl bg-[#050B16] border border-[rgba(147,197,253,0.2)] px-3.5 py-2.5 text-sm text-white placeholder:text-[#64748B] focus:border-[#60A5FA]/70 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20 transition-colors disabled:opacity-50",
       className
     )}
     {...props}

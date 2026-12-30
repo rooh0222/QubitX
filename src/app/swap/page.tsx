@@ -348,7 +348,7 @@ export default function SwapPage() {
             <Repeat className="h-6 w-6 text-[#60A5FA]" />
             QMS Swap
           </h1>
-          <p className="text-sm text-[#A5B4C5]">
+          <p className="text-sm text-[#9FB2CC]">
             Live on-chain token swaps via verified <strong>QwapRouter</strong> on QMS Testnet.
           </p>
         </div>
@@ -409,9 +409,9 @@ export default function SwapPage() {
         <CardContent className="relative z-10 space-y-3">
           {/* Slippage & Deadline Drawer */}
           {showSettings && (
-            <div className="rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.16)] p-3.5 space-y-3 text-xs">
+            <div className="rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.16)] p-3.5 space-y-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#A5B4C5] font-medium">Slippage Tolerance</span>
+                <span className="text-[#9FB2CC] font-medium">Slippage Tolerance</span>
                 <div className="flex items-center gap-1.5">
                   {[0.5, 1.0, 2.0].map((v) => (
                     <button
@@ -420,8 +420,8 @@ export default function SwapPage() {
                       onClick={() => setSlippage(v)}
                       className={`rounded-lg px-2.5 py-1 font-mono text-[11px] border ${
                         slippage === v
-                          ? "border-[#00D4AA] bg-[#00D4AA]/15 text-[#00D4AA]"
-                          : "border-[rgba(148,163,184,0.16)] text-[#A5B4C5]"
+                          ? "border-[#60A5FA] bg-[#60A5FA]/15 text-[#60A5FA]"
+                          : "border-[rgba(148,163,184,0.16)] text-[#9FB2CC]"
                       }`}
                     >
                       {v}%
@@ -435,12 +435,12 @@ export default function SwapPage() {
                     value={slippage}
                     onChange={(e) => setSlippage(Math.max(0.1, Math.min(15, Number(e.target.value) || 0.5)))}
                     aria-label="Custom slippage percent"
-                    className="w-16 rounded-lg bg-[#151C27] border border-[rgba(148,163,184,0.2)] px-2 py-1 text-right font-mono text-[11px] text-white"
+                    className="w-16 rounded-lg bg-[#0B1528] border border-[rgba(148,163,184,0.2)] px-2 py-1 text-right font-mono text-[11px] text-white"
                   />
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#A5B4C5] font-medium">Deadline (minutes)</span>
+                <span className="text-[#9FB2CC] font-medium">Deadline (minutes)</span>
                 <input
                   type="number"
                   min="5"
@@ -448,15 +448,15 @@ export default function SwapPage() {
                   value={deadlineMin}
                   onChange={(e) => setDeadlineMin(Math.max(5, Math.min(60, Number(e.target.value) || 20)))}
                   aria-label="Transaction deadline minutes"
-                  className="w-16 rounded-lg bg-[#151C27] border border-[rgba(148,163,184,0.2)] px-2 py-1 text-right font-mono text-[11px] text-white"
+                  className="w-16 rounded-lg bg-[#0B1528] border border-[rgba(148,163,184,0.2)] px-2 py-1 text-right font-mono text-[11px] text-white"
                 />
               </div>
             </div>
           )}
 
           {/* You Pay */}
-          <div className="rounded-2xl bg-[#0D131D] border border-[rgba(148,163,184,0.16)] p-4 space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#718096]">
+          <div className="rounded-2xl bg-[#060D1B] border border-[rgba(148,163,184,0.16)] p-4 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[#7589A6]">
               <span>You Pay</span>
               <span className="flex items-center gap-2 font-mono">
                 <span>Balance: {formatTokenBal(balIn, tokenIn.decimals)}</span>
@@ -464,7 +464,7 @@ export default function SwapPage() {
                   <button
                     type="button"
                     onClick={() => setAmountIn(formatUnits(balIn, tokenIn.decimals))}
-                    className="text-[#00D4AA] hover:underline font-sans font-semibold"
+                    className="text-[#60A5FA] hover:underline font-sans font-semibold"
                   >
                     MAX
                   </button>
@@ -483,7 +483,7 @@ export default function SwapPage() {
                   setTxError(null);
                 }}
                 aria-label="Amount to pay"
-                className="w-full bg-transparent text-2xl sm:text-3xl font-mono font-semibold text-white placeholder:text-[#718096] focus:outline-none"
+                className="w-full bg-transparent text-2xl sm:text-3xl font-mono font-semibold text-white placeholder:text-[#7589A6] focus:outline-none"
               />
               <TokenSelect value={tokenInSymbol} onChange={handleSelectIn} />
             </div>
@@ -502,16 +502,16 @@ export default function SwapPage() {
           </div>
 
           {/* You Receive */}
-          <div className="rounded-2xl bg-[#0D131D] border border-[rgba(148,163,184,0.16)] p-4 space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#718096]">
+          <div className="rounded-2xl bg-[#060D1B] border border-[rgba(148,163,184,0.16)] p-4 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[#7589A6]">
               <span>You Receive (Estimated)</span>
               <span className="font-mono">Balance: {formatTokenBal(balOut, tokenOut.decimals)}</span>
             </div>
             <div className="flex items-center justify-between gap-3">
               <div className="w-full text-2xl sm:text-3xl font-mono font-semibold text-white truncate">
                 {quoteLoading ? (
-                  <span className="text-base text-[#718096] inline-flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin text-[#00D4AA]" /> Quoting…
+                  <span className="text-base text-[#7589A6] inline-flex items-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin text-[#60A5FA]" /> Quoting…
                   </span>
                 ) : quote ? (
                   (() => {
@@ -520,7 +520,7 @@ export default function SwapPage() {
                     return trimF ? `${Number(w).toLocaleString("en-US")}.${trimF}` : Number(w).toLocaleString("en-US");
                   })()
                 ) : (
-                  <span className="text-[#718096]">0.0</span>
+                  <span className="text-[#7589A6]">0.0</span>
                 )}
               </div>
               <TokenSelect value={tokenOutSymbol} onChange={handleSelectOut} />
@@ -529,17 +529,17 @@ export default function SwapPage() {
 
           {/* Live Quote Details */}
           {quote && (
-            <div className="rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.14)] p-3.5 text-xs space-y-1.5">
+            <div className="rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.14)] p-3.5 text-xs space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-[#718096]">Rate</span>
+                <span className="text-[#7589A6]">Rate</span>
                 <span className="font-mono text-white">{quote.rateFormatted}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#718096]">Route</span>
+                <span className="text-[#7589A6]">Route</span>
                 <span className="inline-flex items-center gap-1 font-mono text-[#60A5FA]">
                   {quote.pathSymbols.map((s, idx) => (
                     <React.Fragment key={`${s}-${idx}`}>
-                      {idx > 0 && <ArrowRight className="h-3 w-3 text-[#718096]" />}
+                      {idx > 0 && <ArrowRight className="h-3 w-3 text-[#7589A6]" />}
                       <TokenIcon symbol={s} size={14} />
                       <span>{s}</span>
                     </React.Fragment>
@@ -547,19 +547,19 @@ export default function SwapPage() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#718096]">Min. Received ({slippage}% slippage)</span>
+                <span className="text-[#7589A6]">Min. Received ({slippage}% slippage)</span>
                 <span className="font-mono text-white">
                   {formatTokenBal(minReceivedWei, tokenOut.decimals)} {tokenOut.symbol}
                 </span>
               </div>
               {quote.pairAddress && (
                 <div className="flex justify-between">
-                  <span className="text-[#718096]">Contract / LP Pair</span>
+                  <span className="text-[#7589A6]">Contract / LP Pair</span>
                   <a
                     href={getExplorerAddressUrl(quote.pairAddress)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+                    className="font-mono text-[#60A5FA] hover:underline inline-flex items-center gap-1"
                   >
                     {shortenAddress(quote.pairAddress, 5)}
                     <ExternalLink className="h-3 w-3" />
@@ -592,7 +592,7 @@ export default function SwapPage() {
                 href={getExplorerTxUrl(activeTxHash)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#00D4AA] hover:underline inline-flex items-center gap-1 font-medium"
+                className="text-[#60A5FA] hover:underline inline-flex items-center gap-1 font-medium"
               >
                 QMSScan <ExternalLink className="h-3 w-3" />
               </a>
@@ -654,8 +654,8 @@ export default function SwapPage() {
           Verified QWAP Smart Contracts (QMS Testnet)
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
-          <div className="rounded-lg bg-[#0D131D] border border-[rgba(148,163,184,0.12)] px-3 py-2 flex items-center justify-between gap-2">
-            <span className="text-[#718096] font-sans">QwapRouter</span>
+          <div className="rounded-lg bg-[#060D1B] border border-[rgba(148,163,184,0.12)] px-3 py-2 flex items-center justify-between gap-2">
+            <span className="text-[#7589A6] font-sans">QwapRouter</span>
             <a
               href={getExplorerAddressUrl(QWAP_CONTRACTS.router)}
               target="_blank"
@@ -665,8 +665,8 @@ export default function SwapPage() {
               {shortenAddress(QWAP_CONTRACTS.router, 5)} <ExternalLink className="h-3 w-3" />
             </a>
           </div>
-          <div className="rounded-lg bg-[#0D131D] border border-[rgba(148,163,184,0.12)] px-3 py-2 flex items-center justify-between gap-2">
-            <span className="text-[#718096] font-sans">QwapFactory</span>
+          <div className="rounded-lg bg-[#060D1B] border border-[rgba(148,163,184,0.12)] px-3 py-2 flex items-center justify-between gap-2">
+            <span className="text-[#7589A6] font-sans">QwapFactory</span>
             <a
               href={getExplorerAddressUrl(QWAP_CONTRACTS.factory)}
               target="_blank"
@@ -677,8 +677,8 @@ export default function SwapPage() {
             </a>
           </div>
         </div>
-        <p className="text-[11px] text-[#718096]">
-          Contract source verification confirmed on QMSScan. All swaps require explicit approval in your connected wallet and enforce your slippage limit via <code className="text-[#A5B4C5]">amountOutMin</code>.
+        <p className="text-[11px] text-[#7589A6]">
+          Contract source verification confirmed on QMSScan. All swaps require explicit approval in your connected wallet and enforce your slippage limit via <code className="text-[#9FB2CC]">amountOutMin</code>.
         </p>
       </Card>
     </div>
@@ -695,7 +695,7 @@ function TokenSelect({
   const token: SwapToken = QMS_SWAP_TOKENS.find((t) => t.symbol === value) ?? QMS_SWAP_TOKENS[0];
   return (
     <div className="relative shrink-0">
-      <div className="flex items-center gap-2 rounded-xl border border-[rgba(148,163,184,0.22)] bg-[#151C27] pl-2 pr-2 py-1.5 hover:border-[#60A5FA]/50 transition-colors">
+      <div className="flex items-center gap-2 rounded-xl border border-[rgba(148,163,184,0.22)] bg-[#0B1528] pl-2 pr-2 py-1.5 hover:border-[#60A5FA]/50 transition-colors">
         <TokenIcon symbol={token.symbol} size={22} />
         <select
           value={value}

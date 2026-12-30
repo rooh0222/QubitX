@@ -28,7 +28,7 @@ export default function PortfolioPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white">Portfolio</h1>
-          <p className="text-sm text-[#A5B4C5]">
+          <p className="text-sm text-[#9FB2CC]">
             Live native QMS &amp; ERC-20 token holdings indexed from QMS Testnet (Chain ID {QMS_TESTNET_CHAIN_ID}).
           </p>
         </div>
@@ -42,8 +42,8 @@ export default function PortfolioPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#101722] p-4 flex items-start gap-3 text-xs text-[#A5B4C5]">
-        <AlertCircle className="h-4 w-4 text-[#00D4AA] shrink-0 mt-0.5" />
+      <div className="rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#070F1F] p-4 flex items-start gap-3 text-xs text-[#9FB2CC]">
+        <AlertCircle className="h-4 w-4 text-[#60A5FA] shrink-0 mt-0.5" />
         <span>
           Market fiat values and 24h performance charts are honestly marked unavailable because no verified QMS pricing oracle is configured. Token quantities below are real on-chain balances.
         </span>
@@ -51,10 +51,10 @@ export default function PortfolioPage() {
 
       {!wallet.isConnected ? (
         <Card className="p-10 text-center space-y-4">
-          <Wallet className="h-10 w-10 text-[#00D4AA] mx-auto" />
+          <Wallet className="h-10 w-10 text-[#60A5FA] mx-auto" />
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-white">Connect Your Wallet</h2>
-            <p className="text-xs text-[#A5B4C5]">
+            <p className="text-xs text-[#9FB2CC]">
               Connect a wallet to load native QMS and ERC-20 balances.
             </p>
           </div>
@@ -67,7 +67,7 @@ export default function PortfolioPage() {
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <PieChart className="h-4 w-4 text-[#00D4AA]" />
+                <PieChart className="h-4 w-4 text-[#60A5FA]" />
                 Asset Breakdown
               </CardTitle>
               <CardDescription>Verified native QMS + ERC-20 balances from QMSScan</CardDescription>
@@ -76,7 +76,7 @@ export default function PortfolioPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[rgba(148,163,184,0.12)] text-[#718096]">
+                    <tr className="border-b border-[rgba(148,163,184,0.12)] text-[#7589A6]">
                       <th className="py-2.5 pr-3 font-medium">Asset</th>
                       <th className="py-2.5 px-3 font-medium">Contract</th>
                       <th className="py-2.5 px-3 font-medium text-right">Balance</th>
@@ -90,7 +90,7 @@ export default function PortfolioPage() {
                           <TokenIcon symbol="QMS" size={32} />
                           <div>
                             <div className="font-semibold text-white">QMS</div>
-                            <div className="text-[11px] text-[#718096]">Native Gas Token</div>
+                            <div className="text-[11px] text-[#7589A6]">Native Gas Token</div>
                           </div>
                         </div>
                       </td>
@@ -104,7 +104,7 @@ export default function PortfolioPage() {
                           `${formatQms(wallet.balanceWei, 6)} QMS`
                         )}
                       </td>
-                      <td className="py-4 pl-3 text-right text-[#718096]">Unavailable</td>
+                      <td className="py-4 pl-3 text-right text-[#7589A6]">Unavailable</td>
                     </tr>
 
                     {tokenQuery.isLoading ? (
@@ -121,7 +121,7 @@ export default function PortfolioPage() {
                               <TokenIcon symbol={t.symbol} size={28} />
                               <div>
                                 <div className="font-semibold text-white">{t.symbol}</div>
-                                <div className="text-[11px] text-[#718096]">{t.name}</div>
+                                <div className="text-[11px] text-[#7589A6]">{t.name}</div>
                               </div>
                             </div>
                           </td>
@@ -130,7 +130,7 @@ export default function PortfolioPage() {
                               href={getExplorerAddressUrl(t.address)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+                              className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
                             >
                               {shortenAddress(t.address, 4)} <ExternalLink className="h-3 w-3" />
                             </a>
@@ -138,7 +138,7 @@ export default function PortfolioPage() {
                           <td className="py-3.5 px-3 text-right font-mono font-semibold text-white">
                             {t.formatted} {t.symbol}
                           </td>
-                          <td className="py-3.5 pl-3 text-right text-[#718096]">Unavailable</td>
+                          <td className="py-3.5 pl-3 text-right text-[#7589A6]">Unavailable</td>
                         </tr>
                       ))
                     )}
@@ -156,12 +156,12 @@ export default function PortfolioPage() {
               </CardTitle>
               <CardDescription>Data integrity commitment</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-2.5 text-xs text-[#A5B4C5] leading-relaxed">
-              <div className="rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-3 flex justify-between">
+            <CardContent className="space-y-2.5 text-xs text-[#9FB2CC] leading-relaxed">
+              <div className="rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-3 flex justify-between">
                 <span>Total Fiat Value</span>
-                <span className="text-[#718096]">Unavailable</span>
+                <span className="text-[#7589A6]">Unavailable</span>
               </div>
-              <div className="rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-3 flex justify-between">
+              <div className="rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-3 flex justify-between">
                 <span>ERC-20 Tokens Found</span>
                 <span className="font-mono text-white">{tokenQuery.data?.tokens.length ?? "—"}</span>
               </div>

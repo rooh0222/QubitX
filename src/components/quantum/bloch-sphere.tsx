@@ -64,7 +64,7 @@ export function BlochSphere({
       >
         <defs>
           <radialGradient id={`bloch-bg-${qubitIndex}`} cx="38%" cy="32%" r="65%">
-            <stop offset="0%" stopColor="rgba(0,212,170,0.16)" />
+            <stop offset="0%" stopColor="rgba(59,130,246,0.16)" />
             <stop offset="60%" stopColor="rgba(20,184,166,0.06)" />
             <stop offset="100%" stopColor="rgba(9,13,20,0.2)" />
           </radialGradient>
@@ -83,7 +83,7 @@ export function BlochSphere({
         {/* Meridians & Equator */}
         <path d={meridianXZ} fill="none" stroke="rgba(148,163,184,0.16)" strokeWidth="1" strokeDasharray="3 3" />
         <path d={meridianYZ} fill="none" stroke="rgba(148,163,184,0.16)" strokeWidth="1" strokeDasharray="3 3" />
-        <path d={equator} fill="none" stroke="rgba(0,212,170,0.32)" strokeWidth="1.2" />
+        <path d={equator} fill="none" stroke="rgba(59,130,246,0.32)" strokeWidth="1.2" />
 
         {/* Axes */}
         <line x1={south.x} y1={south.y} x2={north.x} y2={north.y} stroke="rgba(148,163,184,0.32)" strokeWidth="1" />
@@ -107,7 +107,7 @@ export function BlochSphere({
           y1={cy}
           x2={tip.x}
           y2={tip.y}
-          stroke={isEntangled ? "#F59E0B" : "#00D4AA"}
+          stroke={isEntangled ? "#F59E0B" : "#60A5FA"}
           strokeWidth="2.8"
           strokeLinecap="round"
         />
@@ -117,11 +117,11 @@ export function BlochSphere({
           cx={tip.x}
           cy={tip.y}
           r={isEntangled ? 5.5 : 5}
-          fill={isEntangled ? "#F59E0B" : "#00D4AA"}
-          stroke="#090D14"
+          fill={isEntangled ? "#F59E0B" : "#60A5FA"}
+          stroke="#050A14"
           strokeWidth="1.5"
         />
-        <circle cx={cx} cy={cy} r="2.2" fill="#A5B4C5" />
+        <circle cx={cx} cy={cy} r="2.2" fill="#9FB2CC" />
 
         {/* Basis Labels */}
         <text x={north.x} y={north.y - 10} textAnchor="middle" fill="#FFFFFF" fontSize="12" fontFamily="monospace">
@@ -130,30 +130,30 @@ export function BlochSphere({
         <text x={south.x} y={south.y + 16} textAnchor="middle" fill="#FFFFFF" fontSize="12" fontFamily="monospace">
           |1⟩
         </text>
-        <text x={plusX.x - 14} y={plusX.y + 6} textAnchor="middle" fill="#A5B4C5" fontSize="10" fontFamily="monospace">
+        <text x={plusX.x - 14} y={plusX.y + 6} textAnchor="middle" fill="#9FB2CC" fontSize="10" fontFamily="monospace">
           |+⟩
         </text>
-        <text x={plusY.x + 15} y={plusY.y + 4} textAnchor="middle" fill="#A5B4C5" fontSize="10" fontFamily="monospace">
+        <text x={plusY.x + 15} y={plusY.y + 4} textAnchor="middle" fill="#9FB2CC" fontSize="10" fontFamily="monospace">
           |+i⟩
         </text>
       </svg>
 
       <div className="w-full grid grid-cols-3 gap-1.5 text-[10px] font-mono text-center mt-1">
-        <div className="rounded-lg bg-[#0D131D] border border-[rgba(148,163,184,0.12)] py-1 px-1.5">
-          <span className="text-[#718096]">x: </span>
+        <div className="rounded-lg bg-[#060D1B] border border-[rgba(148,163,184,0.12)] py-1 px-1.5">
+          <span className="text-[#7589A6]">x: </span>
           <span className="text-white">{vector.x.toFixed(2)}</span>
         </div>
-        <div className="rounded-lg bg-[#0D131D] border border-[rgba(148,163,184,0.12)] py-1 px-1.5">
-          <span className="text-[#718096]">y: </span>
+        <div className="rounded-lg bg-[#060D1B] border border-[rgba(148,163,184,0.12)] py-1 px-1.5">
+          <span className="text-[#7589A6]">y: </span>
           <span className="text-white">{vector.y.toFixed(2)}</span>
         </div>
-        <div className="rounded-lg bg-[#0D131D] border border-[rgba(148,163,184,0.12)] py-1 px-1.5">
-          <span className="text-[#718096]">z: </span>
+        <div className="rounded-lg bg-[#060D1B] border border-[rgba(148,163,184,0.12)] py-1 px-1.5">
+          <span className="text-[#7589A6]">z: </span>
           <span className="text-white">{vector.z.toFixed(2)}</span>
         </div>
       </div>
 
-      <p className="text-[10px] text-[#718096] mt-2 text-center">
+      <p className="text-[10px] text-[#7589A6] mt-2 text-center">
         |r| = {rLen.toFixed(2)} · Purity Tr(ρ²) = {vector.purity.toFixed(2)}
         {isEntangled && (
           <span className="block text-[#FBBF24] mt-0.5">

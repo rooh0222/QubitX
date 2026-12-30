@@ -210,7 +210,7 @@ export default function SendPage() {
           <TokenIcon symbol="QMS" size={26} />
           Send QMS
         </h1>
-        <p className="text-sm text-[#A5B4C5] mt-1">
+        <p className="text-sm text-[#9FB2CC] mt-1">
           Validated native transfer on QMS Testnet (Chain ID {QMS_TESTNET_CHAIN_ID}). Receipt verified before reporting success.
         </p>
       </div>
@@ -220,7 +220,7 @@ export default function SendPage() {
           <div className="flex items-center justify-between">
             <CardTitle>Transfer Details</CardTitle>
             {wallet.isConnected && (
-              <span className="text-xs font-mono text-[#A5B4C5]">
+              <span className="text-xs font-mono text-[#9FB2CC]">
                 Balance: <strong className="text-white">{formatQms(wallet.balanceWei, 6)} QMS</strong>
               </span>
             )}
@@ -235,11 +235,11 @@ export default function SendPage() {
             <form onSubmit={handlePreparePreview} className="space-y-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="recipient" className="text-xs font-medium text-[#A5B4C5]">
+                  <label htmlFor="recipient" className="text-xs font-medium text-[#9FB2CC]">
                     Recipient Address
                   </label>
                   {contacts.length > 0 && (
-                    <span className="text-[11px] text-[#718096] inline-flex items-center gap-1">
+                    <span className="text-[11px] text-[#7589A6] inline-flex items-center gap-1">
                       <Users className="h-3 w-3" /> Select contact below
                     </span>
                   )}
@@ -259,7 +259,7 @@ export default function SendPage() {
                         key={c.id}
                         type="button"
                         onClick={() => setTo(c.address)}
-                        className="rounded-lg border border-[rgba(148,163,184,0.16)] bg-[#101722] px-2.5 py-1 text-[11px] text-[#A5B4C5] hover:border-[#00D4AA]/45 hover:text-white transition-colors"
+                        className="rounded-lg border border-[rgba(148,163,184,0.16)] bg-[#070F1F] px-2.5 py-1 text-[11px] text-[#9FB2CC] hover:border-[#60A5FA]/45 hover:text-white transition-colors"
                       >
                         {c.name} ({shortenAddress(c.address, 3)})
                       </button>
@@ -270,14 +270,14 @@ export default function SendPage() {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="amount" className="text-xs font-medium text-[#A5B4C5]">
+                  <label htmlFor="amount" className="text-xs font-medium text-[#9FB2CC]">
                     Amount (QMS)
                   </label>
                   {wallet.balanceWei !== null && wallet.balanceWei > 0n && (
                     <button
                       type="button"
                       onClick={() => setAmount(formatEther(wallet.balanceWei!))}
-                      className="text-[11px] text-[#00D4AA] hover:underline"
+                      className="text-[11px] text-[#60A5FA] hover:underline"
                     >
                       Use Balance
                     </button>
@@ -321,7 +321,7 @@ export default function SendPage() {
                 )}
               </Button>
               {!wallet.isConnected && (
-                <p className="text-center text-xs text-[#718096]">
+                <p className="text-center text-xs text-[#7589A6]">
                   Connect your wallet from the header to enable sending.
                 </p>
               )}
@@ -355,42 +355,42 @@ export default function SendPage() {
                 </Badge>
               </div>
 
-              <div className="rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.14)] p-4 space-y-2.5 text-xs">
+              <div className="rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.14)] p-4 space-y-2.5 text-xs">
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#718096]">Network</span>
+                  <span className="text-[#7589A6]">Network</span>
                   <span className="text-white font-medium">
                     QMS Testnet ({QMS_TESTNET_CHAIN_ID})
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#718096]">From</span>
+                  <span className="text-[#7589A6]">From</span>
                   <span className="font-mono text-white">{shortenAddress(wallet.address, 6)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#718096]">To</span>
+                  <span className="text-[#7589A6]">To</span>
                   <span className="font-mono text-white">{shortenAddress(previewData.to, 6)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#718096]">Amount</span>
+                  <span className="text-[#7589A6]">Amount</span>
                   <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#60A5FA] text-sm">
                     <TokenIcon symbol="QMS" size={16} />
                     {previewData.amount} QMS
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 pt-2 border-t border-[rgba(148,163,184,0.1)]">
-                  <span className="text-[#718096]">Est. Gas Limit</span>
+                  <span className="text-[#7589A6]">Est. Gas Limit</span>
                   <span className="font-mono text-white">
                     {previewData.gasLimit ?? "Unavailable"}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#718096]">Gas Price</span>
+                  <span className="text-[#7589A6]">Gas Price</span>
                   <span className="font-mono text-white">
                     {previewData.gasPriceGwei ? `${previewData.gasPriceGwei} Gwei` : "Unavailable"}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#718096]">Est. Network Fee</span>
+                  <span className="text-[#7589A6]">Est. Network Fee</span>
                   <span className="font-mono text-white">
                     {previewData.estimatedFeeQms
                       ? `~${Number(previewData.estimatedFeeQms).toFixed(6)} QMS`
@@ -399,12 +399,12 @@ export default function SendPage() {
                 </div>
                 {txHash && (
                   <div className="flex justify-between gap-2 pt-2 border-t border-[rgba(148,163,184,0.1)]">
-                    <span className="text-[#718096]">Tx Hash</span>
+                    <span className="text-[#7589A6]">Tx Hash</span>
                     <a
                       href={getExplorerTxUrl(txHash)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+                      className="font-mono text-[#60A5FA] hover:underline inline-flex items-center gap-1"
                     >
                       {shortenHash(txHash, 6)}
                       <ExternalLink className="h-3 w-3" />
@@ -440,8 +440,8 @@ export default function SendPage() {
               )}
 
               {(stage === "awaiting_wallet" || stage === "pending") && (
-                <div className="rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.14)] p-4 flex items-center gap-3 text-xs text-[#A5B4C5]">
-                  <Loader2 className="h-5 w-5 animate-spin text-[#00D4AA] shrink-0" />
+                <div className="rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.14)] p-4 flex items-center gap-3 text-xs text-[#9FB2CC]">
+                  <Loader2 className="h-5 w-5 animate-spin text-[#60A5FA] shrink-0" />
                   <span>
                     {stage === "awaiting_wallet"
                       ? "Waiting for signature in your connected wallet…"

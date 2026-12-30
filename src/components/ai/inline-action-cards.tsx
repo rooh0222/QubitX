@@ -193,7 +193,7 @@ export function InlineSendCard({
   };
 
   return (
-    <div className="mt-3 rounded-2xl border border-[#00D4AA]/30 bg-[#0A1019] p-4 text-xs space-y-3">
+    <div className="mt-3 rounded-2xl border border-[#60A5FA]/30 bg-[#050B16] p-4 text-xs space-y-3">
       <div className="flex items-center justify-between">
         <span className="font-semibold text-white flex items-center gap-2">
           <TokenIcon symbol="QMS" size={18} />
@@ -237,7 +237,7 @@ export function InlineSendCard({
                     key={c.id}
                     type="button"
                     onClick={() => setTo(c.address)}
-                    className="rounded-lg border border-[rgba(148,163,184,0.18)] bg-[#101927] px-2 py-0.5 text-[10px] text-[#CBD5E1] hover:border-[#00D4AA]/50 hover:text-white"
+                    className="rounded-lg border border-[rgba(148,163,184,0.18)] bg-[#0A1428] px-2 py-0.5 text-[10px] text-[#CBD5E1] hover:border-[#60A5FA]/50 hover:text-white"
                   >
                     {c.name}
                   </button>
@@ -276,13 +276,13 @@ export function InlineSendCard({
       {stage === "preview" && preview && (
         <div className="space-y-2.5">
           <div className="grid grid-cols-2 gap-2 text-[11px]">
-            <div className="rounded-xl bg-[#101927] p-2.5">
+            <div className="rounded-xl bg-[#0A1428] p-2.5">
               <div className="text-[#64748B]">To</div>
               <div className="font-mono text-white mt-0.5">{shortenAddress(preview.to, 6)}</div>
             </div>
-            <div className="rounded-xl bg-[#101927] p-2.5">
+            <div className="rounded-xl bg-[#0A1428] p-2.5">
               <div className="text-[#64748B]">Amount</div>
-              <div className="font-mono font-bold text-[#00D4AA] mt-0.5">{preview.amount} QMS</div>
+              <div className="font-mono font-bold text-[#60A5FA] mt-0.5">{preview.amount} QMS</div>
             </div>
           </div>
           <div className="flex justify-between text-[11px] text-[#94A3B8]">
@@ -309,7 +309,7 @@ export function InlineSendCard({
 
       {(stage === "signing" || stage === "pending") && (
         <div className="flex items-center gap-2 text-[11px] text-[#CBD5E1] py-2">
-          <Loader2 className="h-4 w-4 animate-spin text-[#00D4AA]" />
+          <Loader2 className="h-4 w-4 animate-spin text-[#60A5FA]" />
           <span>
             {stage === "signing"
               ? "Confirm the transaction popup in MetaMask / your wallet…"
@@ -328,7 +328,7 @@ export function InlineSendCard({
             href={getExplorerTxUrl(txHash)}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+            className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
           >
             QMSScan <ExternalLink className="h-3 w-3" />
           </a>
@@ -593,17 +593,17 @@ export function InlineSwapCard({
   const busy = stage === "approving" || stage === "swapping" || stage === "pending";
 
   return (
-    <div className="mt-3 rounded-2xl border border-[#00D4AA]/30 bg-[#0A1019] p-4 text-xs space-y-3">
+    <div className="mt-3 rounded-2xl border border-[#60A5FA]/30 bg-[#050B16] p-4 text-xs space-y-3">
       <div className="flex items-center justify-between">
         <span className="font-semibold text-white flex items-center gap-1.5">
-          <Repeat className="h-4 w-4 text-[#00D4AA]" />
+          <Repeat className="h-4 w-4 text-[#60A5FA]" />
           Live Swap
         </span>
         <Badge variant="emerald">QwapRouter Verified</Badge>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <div className="rounded-xl bg-[#101927] p-2.5 space-y-1">
+        <div className="rounded-xl bg-[#0A1428] p-2.5 space-y-1">
           <div className="flex justify-between text-[10px] text-[#64748B]">
             <span>Pay</span>
             <span className="font-mono">Bal: {balIn !== null ? Number(formatUnits(balIn, tokenIn.decimals)).toFixed(4) : "—"}</span>
@@ -620,7 +620,7 @@ export function InlineSwapCard({
               }}
               className="w-full bg-transparent font-mono text-base font-bold text-white focus:outline-none"
             />
-            <div className="flex items-center gap-1.5 rounded-lg bg-[#0A1019] border border-[rgba(148,163,184,0.2)] pl-1.5 pr-1 py-1 shrink-0">
+            <div className="flex items-center gap-1.5 rounded-lg bg-[#050B16] border border-[rgba(148,163,184,0.2)] pl-1.5 pr-1 py-1 shrink-0">
               <TokenIcon symbol={fromSym} size={16} />
               <select
                 value={fromSym}
@@ -639,13 +639,13 @@ export function InlineSwapCard({
           </div>
         </div>
 
-        <div className="rounded-xl bg-[#101927] p-2.5 space-y-1">
+        <div className="rounded-xl bg-[#0A1428] p-2.5 space-y-1">
           <div className="text-[10px] text-[#64748B]">Receive (Est.)</div>
           <div className="flex items-center gap-2">
             <div className="w-full font-mono text-base font-bold text-[#60A5FA] truncate">
               {quoteLoading ? "…" : outShort}
             </div>
-            <div className="flex items-center gap-1.5 rounded-lg bg-[#0A1019] border border-[rgba(148,163,184,0.2)] pl-1.5 pr-1 py-1 shrink-0">
+            <div className="flex items-center gap-1.5 rounded-lg bg-[#050B16] border border-[rgba(148,163,184,0.2)] pl-1.5 pr-1 py-1 shrink-0">
               <TokenIcon symbol={toSym} size={16} />
               <select
                 value={toSym}
@@ -676,7 +676,7 @@ export function InlineSwapCard({
                 type="button"
                 onClick={() => setSlippage(s)}
                 className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${
-                  slippage === s ? "bg-[#00D4AA]/20 text-[#00D4AA]" : "bg-[#101927] text-[#94A3B8]"
+                  slippage === s ? "bg-[#60A5FA]/20 text-[#60A5FA]" : "bg-[#0A1428] text-[#94A3B8]"
                 }`}
               >
                 {s}%
@@ -695,7 +695,7 @@ export function InlineSwapCard({
             <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
             Swapped! ({shortenHash(txHash, 5)})
           </span>
-          <a href={getExplorerTxUrl(txHash)} target="_blank" rel="noopener noreferrer" className="text-[#00D4AA] hover:underline inline-flex items-center gap-1">
+          <a href={getExplorerTxUrl(txHash)} target="_blank" rel="noopener noreferrer" className="text-[#60A5FA] hover:underline inline-flex items-center gap-1">
             QMSScan <ExternalLink className="h-3 w-3" />
           </a>
         </div>
@@ -760,9 +760,9 @@ export function InlineAddContactCard({
   }
 
   return (
-    <form onSubmit={handleSave} className="mt-3 rounded-2xl border border-[#00D4AA]/30 bg-[#0A1019] p-4 text-xs space-y-2.5">
+    <form onSubmit={handleSave} className="mt-3 rounded-2xl border border-[#60A5FA]/30 bg-[#050B16] p-4 text-xs space-y-2.5">
       <div className="font-semibold text-white flex items-center gap-1.5">
-        <UserPlus className="h-4 w-4 text-[#00D4AA]" />
+        <UserPlus className="h-4 w-4 text-[#60A5FA]" />
         Add Contact
       </div>
       <Input

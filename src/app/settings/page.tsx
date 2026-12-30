@@ -79,10 +79,10 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-          <Settings className="h-6 w-6 text-[#00D4AA]" />
+          <Settings className="h-6 w-6 text-[#60A5FA]" />
           Settings
         </h1>
-        <p className="text-sm text-[#A5B4C5]">
+        <p className="text-sm text-[#9FB2CC]">
           Network verification, theme accessibility, AI preferences, and privacy details.
         </p>
       </div>
@@ -92,7 +92,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Globe className="h-4 w-4 text-[#00D4AA]" />
+              <Globe className="h-4 w-4 text-[#60A5FA]" />
               QMS Testnet Configuration
             </CardTitle>
             <CardDescription>
@@ -100,26 +100,26 @@ export default function SettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
-            <div className="rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.12)] p-3 space-y-1.5">
+            <div className="rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.12)] p-3 space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-[#718096]">Chain ID</span>
+                <span className="text-[#7589A6]">Chain ID</span>
                 <span className="font-mono text-white">
                   {QMS_TESTNET_CHAIN_ID} ({QMS_TESTNET_HEX_CHAIN_ID})
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#718096]">Official RPC</span>
-                <span className="font-mono text-[#00D4AA] truncate max-w-[210px]">
+                <span className="text-[#7589A6]">Official RPC</span>
+                <span className="font-mono text-[#60A5FA] truncate max-w-[210px]">
                   {QMS_OFFICIAL_ENDPOINTS.rpcUrl}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#718096]">Explorer</span>
+                <span className="text-[#7589A6]">Explorer</span>
                 <a
                   href={QMS_OFFICIAL_ENDPOINTS.explorerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+                  className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
                 >
                   testnet.qmsscan.io <ExternalLink className="h-3 w-3" />
                 </a>
@@ -127,7 +127,7 @@ export default function SettingsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="custom-rpc" className="font-medium text-[#A5B4C5]">
+              <label htmlFor="custom-rpc" className="font-medium text-[#9FB2CC]">
                 Custom HTTPS RPC Override (Optional)
               </label>
               <Input
@@ -187,25 +187,25 @@ export default function SettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <div className="rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.12)] p-3 space-y-2">
+            <div className="rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.12)] p-3 space-y-2">
               <div className="flex justify-between">
-                <span className="text-[#718096]">Status</span>
+                <span className="text-[#7589A6]">Status</span>
                 <Badge variant={wallet.isConnected ? "success" : "default"}>
                   {wallet.isConnected ? "Connected" : "Disconnected"}
                 </Badge>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#718096]">Provider</span>
+                <span className="text-[#7589A6]">Provider</span>
                 <span className="text-white">{wallet.connectorName ?? "—"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#718096]">Address</span>
+                <span className="text-[#7589A6]">Address</span>
                 <span className="font-mono text-white">
                   {wallet.address ? shortenAddress(wallet.address, 6) : "—"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#718096]">Active Chain</span>
+                <span className="text-[#7589A6]">Active Chain</span>
                 <span className="font-mono text-white">
                   {wallet.isConnected ? wallet.activeChainId : "—"}
                 </span>
@@ -223,16 +223,16 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Palette className="h-4 w-4 text-[#00D4AA]" />
+              <Palette className="h-4 w-4 text-[#60A5FA]" />
               Theme &amp; Display
             </CardTitle>
             <CardDescription>Initial theme: Quantum Emerald Dark.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <label className="flex items-center justify-between rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-3 cursor-pointer">
+            <label className="flex items-center justify-between rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-3 cursor-pointer">
               <div>
                 <div className="font-medium text-white">Reduced Motion</div>
-                <div className="text-[11px] text-[#718096]">
+                <div className="text-[11px] text-[#7589A6]">
                   Disables ambient particles and subtle animations.
                 </div>
               </div>
@@ -240,13 +240,13 @@ export default function SettingsPage() {
                 type="checkbox"
                 checked={preferences.reducedMotion}
                 onChange={(e) => updatePreferences({ reducedMotion: e.target.checked })}
-                className="h-4 w-4 accent-[#00D4AA]"
+                className="h-4 w-4 accent-[#60A5FA]"
               />
             </label>
-            <label className="flex items-center justify-between rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-3 cursor-pointer">
+            <label className="flex items-center justify-between rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-3 cursor-pointer">
               <div>
                 <div className="font-medium text-white">High Contrast Surfaces</div>
-                <div className="text-[11px] text-[#718096]">
+                <div className="text-[11px] text-[#7589A6]">
                   Deepens backgrounds and strengthens border contrast.
                 </div>
               </div>
@@ -254,7 +254,7 @@ export default function SettingsPage() {
                 type="checkbox"
                 checked={preferences.highContrast}
                 onChange={(e) => updatePreferences({ highContrast: e.target.checked })}
-                className="h-4 w-4 accent-[#00D4AA]"
+                className="h-4 w-4 accent-[#60A5FA]"
               />
             </label>
           </CardContent>
@@ -264,7 +264,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#00D4AA]" />
+              <Sparkles className="h-4 w-4 text-[#60A5FA]" />
               Qubit AI &amp; Privacy
             </CardTitle>
             <CardDescription>
@@ -272,16 +272,16 @@ export default function SettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <div className="flex items-center justify-between rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.12)] p-3">
-              <span className="text-[#A5B4C5]">AI Engine</span>
+            <div className="flex items-center justify-between rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.12)] p-3">
+              <span className="text-[#9FB2CC]">AI Engine</span>
               <Badge variant={aiStatus?.mode === "llm" ? "emerald" : "indigo"}>
                 {aiStatus ? aiStatus.provider : "Checking…"}
               </Badge>
             </div>
-            <label className="flex items-center justify-between rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-3 cursor-pointer">
+            <label className="flex items-center justify-between rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-3 cursor-pointer">
               <div>
                 <div className="font-medium text-white">Persist AI Chat Locally</div>
-                <div className="text-[11px] text-[#718096]">
+                <div className="text-[11px] text-[#7589A6]">
                   Disabled by default for privacy.
                 </div>
               </div>
@@ -289,7 +289,7 @@ export default function SettingsPage() {
                 type="checkbox"
                 checked={preferences.saveAiHistory}
                 onChange={(e) => updatePreferences({ saveAiHistory: e.target.checked })}
-                className="h-4 w-4 accent-[#00D4AA]"
+                className="h-4 w-4 accent-[#60A5FA]"
               />
             </label>
             <Button size="sm" variant="secondary" onClick={clearAiMessages}>
@@ -300,7 +300,7 @@ export default function SettingsPage() {
       </div>
 
       {/* About & Docs */}
-      <Card className="p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#A5B4C5]">
+      <Card className="p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#9FB2CC]">
         <div>
           <span className="font-semibold text-white">QubitX v1.0.0</span> — No private keys, recovery phrases, or wallet passwords are ever collected or stored.
         </div>
@@ -309,7 +309,7 @@ export default function SettingsPage() {
             href={QMS_OFFICIAL_ENDPOINTS.docsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+            className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
           >
             QMS Docs <ExternalLink className="h-3 w-3" />
           </a>
@@ -317,7 +317,7 @@ export default function SettingsPage() {
             href={QMS_OFFICIAL_ENDPOINTS.faucetUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+            className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
           >
             Faucet <ExternalLink className="h-3 w-3" />
           </a>

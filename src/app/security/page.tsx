@@ -12,7 +12,6 @@ import {
   Legend,
 } from "recharts";
 import {
-  ShieldCheck,
   ShieldAlert,
   Lock,
   Layers,
@@ -20,6 +19,7 @@ import {
   XCircle,
   BookOpen,
 } from "lucide-react";
+import { QmsNetworkIcon } from "@/components/ui/asset-icons";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/primitives";
 
 const SECURITY_BIT_DATA = [
@@ -40,11 +40,11 @@ export default function SecurityCenterPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-[#00D4AA]" />
+          <h1 className="text-2xl font-bold tracking-[-0.03em] text-white flex items-center gap-2.5">
+            <QmsNetworkIcon size={26} />
             Quantum Security Center
           </h1>
-          <p className="text-sm text-[#A5B4C5]">
+          <p className="text-sm text-[#9FB2CC] mt-1">
             Transparent cryptographic architecture, ML-DSA-44 + Ed25519 hybrid finality, and post-quantum education.
           </p>
         </div>
@@ -72,18 +72,18 @@ export default function SecurityCenterPage() {
             <Badge variant="success">Protocol Supported</Badge>
           </div>
           <h2 className="text-sm font-semibold text-white">Hybrid Finality Layer</h2>
-          <p className="text-xs text-[#A5B4C5] leading-relaxed">
+          <p className="text-xs text-[#9FB2CC] leading-relaxed">
             Block finality combines <strong>ML-DSA-44</strong> (NIST FIPS 204 lattice-based) with <strong>Ed25519</strong>. Both signatures must verify for a block to achieve hybrid finality.
           </p>
         </Card>
 
-        <Card className="p-5 space-y-2.5 border-[#00D4AA]/30">
+        <Card className="p-5 space-y-2.5 border-[#60A5FA]/30">
           <div className="flex items-center justify-between">
-            <Lock className="h-5 w-5 text-[#00D4AA]" />
+            <Lock className="h-5 w-5 text-[#60A5FA]" />
             <Badge variant="emerald">Application Level</Badge>
           </div>
           <h2 className="text-sm font-semibold text-white">QubitX Wallet Safeguards</h2>
-          <p className="text-xs text-[#A5B4C5] leading-relaxed">
+          <p className="text-xs text-[#9FB2CC] leading-relaxed">
             Strict Chain ID verification (19480), Zod input validation, explicit transaction previews, receipt verification, zero private-key storage, and AI signing restrictions.
           </p>
         </Card>
@@ -94,7 +94,7 @@ export default function SecurityCenterPage() {
             <Badge variant="warning">Not Yet Supported</Badge>
           </div>
           <h2 className="text-sm font-semibold text-white">Post-Quantum User EOAs</h2>
-          <p className="text-xs text-[#A5B4C5] leading-relaxed">
+          <p className="text-xs text-[#9FB2CC] leading-relaxed">
             Standard EVM accounts remain secured by classical secp256k1 ECDSA. Full user-account quantum resistance requires future native PQ wallet / account abstraction standards.
           </p>
         </Card>
@@ -128,7 +128,7 @@ export default function SecurityCenterPage() {
                     <XCircle className="h-4 w-4 text-[#EF4444]" />
                   )}
                 </div>
-                <p className="text-[11px] text-[#A5B4C5]">
+                <p className="text-[11px] text-[#9FB2CC]">
                   {ed25519Valid ? "Valid — click to simulate failure" : "Invalid / Broken — click to restore"}
                 </p>
               </button>
@@ -138,19 +138,19 @@ export default function SecurityCenterPage() {
                 onClick={() => setMldsaValid((v) => !v)}
                 className={`rounded-xl border p-4 text-left transition-all ${
                   mldsaValid
-                    ? "border-[#00D4AA]/40 bg-[#00D4AA]/10"
+                    ? "border-[#60A5FA]/40 bg-[#60A5FA]/10"
                     : "border-[#EF4444]/40 bg-[#EF4444]/10"
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-semibold text-white">ML-DSA-44 (Lattice PQ)</span>
                   {mldsaValid ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#00D4AA]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#60A5FA]" />
                   ) : (
                     <XCircle className="h-4 w-4 text-[#EF4444]" />
                   )}
                 </div>
-                <p className="text-[11px] text-[#A5B4C5]">
+                <p className="text-[11px] text-[#9FB2CC]">
                   {mldsaValid ? "Valid — click to simulate failure" : "Invalid / Broken — click to restore"}
                 </p>
               </button>
@@ -179,7 +179,7 @@ export default function SecurityCenterPage() {
                 <XCircle className="h-7 w-7 text-[#EF4444] shrink-0" />
               )}
             </div>
-            <p className="text-[11px] text-[#718096]">
+            <p className="text-[11px] text-[#7589A6]">
               Educational logic demonstration only — not executing cryptographic verification on live validator signatures.
             </p>
           </CardContent>
@@ -197,11 +197,11 @@ export default function SecurityCenterPage() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={SECURITY_BIT_DATA} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <CartesianGrid stroke="rgba(148,163,184,0.1)" vertical={false} />
-                <XAxis dataKey="scheme" stroke="#718096" fontSize={10} />
-                <YAxis stroke="#718096" fontSize={11} unit="b" />
+                <XAxis dataKey="scheme" stroke="#7589A6" fontSize={10} />
+                <YAxis stroke="#7589A6" fontSize={11} unit="b" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#101722",
+                    backgroundColor: "#070F1F",
                     borderColor: "rgba(148,163,184,0.2)",
                     borderRadius: "12px",
                     fontSize: "12px",
@@ -210,7 +210,7 @@ export default function SecurityCenterPage() {
                 />
                 <Legend wrapperStyle={{ fontSize: "11px" }} />
                 <Bar dataKey="classical" name="Classical Bits" fill="#6366F1" radius={[5, 5, 0, 0]} />
-                <Bar dataKey="quantum" name="Post-Quantum Bits" fill="#00D4AA" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="quantum" name="Post-Quantum Bits" fill="#60A5FA" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -229,35 +229,35 @@ export default function SecurityCenterPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[rgba(148,163,184,0.14)] text-[#718096]">
+                <tr className="border-b border-[rgba(148,163,184,0.14)] text-[#7589A6]">
                   <th className="py-2.5 pr-4 font-medium">Property</th>
                   <th className="py-2.5 px-4 font-medium">Ed25519 (Classical)</th>
-                  <th className="py-2.5 pl-4 font-medium text-[#00D4AA]">ML-DSA-44 (Post-Quantum)</th>
+                  <th className="py-2.5 pl-4 font-medium text-[#60A5FA]">ML-DSA-44 (Post-Quantum)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[rgba(148,163,184,0.08)] text-[#D8E2EC]">
                 <tr>
-                  <td className="py-3 pr-4 text-[#A5B4C5]">Mathematical Basis</td>
+                  <td className="py-3 pr-4 text-[#9FB2CC]">Mathematical Basis</td>
                   <td className="py-3 px-4">Twisted Edwards Elliptic Curve Discrete Log</td>
                   <td className="py-3 pl-4">Module-Lattice (MLWE &amp; MSIS)</td>
                 </tr>
                 <tr>
-                  <td className="py-3 pr-4 text-[#A5B4C5]">Standard</td>
+                  <td className="py-3 pr-4 text-[#9FB2CC]">Standard</td>
                   <td className="py-3 px-4">RFC 8032</td>
                   <td className="py-3 pl-4">NIST FIPS 204 (Security Category 2)</td>
                 </tr>
                 <tr>
-                  <td className="py-3 pr-4 text-[#A5B4C5]">Public Key Size</td>
+                  <td className="py-3 pr-4 text-[#9FB2CC]">Public Key Size</td>
                   <td className="py-3 px-4 font-mono">32 bytes</td>
                   <td className="py-3 pl-4 font-mono">1,312 bytes</td>
                 </tr>
                 <tr>
-                  <td className="py-3 pr-4 text-[#A5B4C5]">Signature Size</td>
+                  <td className="py-3 pr-4 text-[#9FB2CC]">Signature Size</td>
                   <td className="py-3 px-4 font-mono">64 bytes</td>
                   <td className="py-3 pl-4 font-mono">2,420 bytes</td>
                 </tr>
                 <tr>
-                  <td className="py-3 pr-4 text-[#A5B4C5]">Shor&apos;s Algorithm Risk</td>
+                  <td className="py-3 pr-4 text-[#9FB2CC]">Shor&apos;s Algorithm Risk</td>
                   <td className="py-3 px-4 text-[#FCA5A5]">Vulnerable (asymptotically broken)</td>
                   <td className="py-3 pl-4 text-[#34D399]">Resistant (no known efficient speedup)</td>
                 </tr>
@@ -292,7 +292,7 @@ export default function SecurityCenterPage() {
               <BookOpen className="h-4 w-4 text-[#6366F1]" />
               {item.title}
             </h3>
-            <p className="text-xs text-[#A5B4C5] leading-relaxed">{item.body}</p>
+            <p className="text-xs text-[#9FB2CC] leading-relaxed">{item.body}</p>
           </Card>
         ))}
       </div>

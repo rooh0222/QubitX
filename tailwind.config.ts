@@ -11,24 +11,24 @@ const config: Config = {
     extend: {
       colors: {
         emerald: {
-          quantum: "#00D4AA",
+          quantum: "#60A5FA",
         },
         teal: {
-          quantum: "#14B8A6",
+          quantum: "#3B82F6",
         },
         indigo: {
-          quantum: "#6366F1",
+          quantum: "#1D4ED8",
         },
         bg: {
-          main: "#090D14",
-          secondary: "#101722",
-          card: "#151C27",
-          elevated: "#1B2633",
+          main: "#04070F",
+          secondary: "#070F1F",
+          card: "#081122",
+          elevated: "#13223D",
         },
         text: {
           primary: "#FFFFFF",
-          secondary: "#A5B4C5",
-          muted: "#718096",
+          secondary: "#9FB2CC",
+          muted: "#7589A6",
         },
         status: {
           success: "#10B981",
@@ -36,8 +36,8 @@ const config: Config = {
           error: "#EF4444",
         },
         border: {
-          subtle: "rgba(148,163,184,0.14)",
-          strong: "rgba(148,163,184,0.24)",
+          subtle: "rgba(147,197,253,0.14)",
+          strong: "rgba(147,197,253,0.28)",
         },
       },
       fontFamily: {
@@ -46,14 +46,14 @@ const config: Config = {
       },
       backgroundImage: {
         "quantum-gradient":
-          "linear-gradient(115deg, #00D4AA 0%, #14B8A6 45%, #6366F1 100%)",
+          "linear-gradient(115deg, #93C5FD 0%, #3B82F6 48%, #1D4ED8 100%)",
         "quantum-radial":
-          "radial-gradient(ellipse at top left, rgba(0,212,170,0.12), transparent 55%), radial-gradient(ellipse at bottom right, rgba(99,102,241,0.10), transparent 55%)",
+          "radial-gradient(ellipse at top left, rgba(59,130,246,0.16), transparent 55%), radial-gradient(ellipse at bottom right, rgba(29,78,216,0.14), transparent 55%)",
       },
       boxShadow: {
-        "glow-emerald": "0 0 24px -6px rgba(0, 212, 170, 0.35)",
-        "glow-indigo": "0 0 24px -6px rgba(99, 102, 241, 0.35)",
-        "panel": "0 12px 40px rgba(0, 0, 0, 0.45)",
+        "glow-emerald": "0 10px 28px -10px rgba(37, 99, 235, 0.55)",
+        "glow-indigo": "0 10px 28px -10px rgba(29, 78, 216, 0.5)",
+        "panel": "0 18px 48px rgba(2, 6, 23, 0.55)",
       },
       borderRadius: {
         xl: "0.875rem",

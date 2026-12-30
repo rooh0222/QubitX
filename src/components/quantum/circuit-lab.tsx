@@ -202,13 +202,13 @@ export function QuantumCircuitLab() {
 
       {/* Presets Row */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-[#718096] mr-1">Presets:</span>
+        <span className="text-xs font-medium text-[#7589A6] mr-1">Presets:</span>
         {CIRCUIT_PRESETS.map((preset) => (
           <button
             key={preset.id}
             type="button"
             onClick={() => handleLoadPreset(preset.id)}
-            className="rounded-xl border border-[rgba(148,163,184,0.16)] bg-[#101722] px-3 py-1.5 text-xs text-[#A5B4C5] hover:border-[#00D4AA]/45 hover:text-white transition-colors"
+            className="rounded-xl border border-[rgba(148,163,184,0.16)] bg-[#070F1F] px-3 py-1.5 text-xs text-[#9FB2CC] hover:border-[#60A5FA]/45 hover:text-white transition-colors"
           >
             {preset.name}
           </button>
@@ -255,8 +255,8 @@ export function QuantumCircuitLab() {
                       title={info.description}
                       className={`rounded-xl border px-3 py-2 text-xs font-mono font-bold transition-all ${
                         active
-                          ? "border-[#00D4AA] bg-[#00D4AA]/18 text-white shadow-glow-emerald"
-                          : "border-[rgba(148,163,184,0.16)] bg-[#101722] text-[#A5B4C5] hover:border-[#00D4AA]/40 hover:text-white"
+                          ? "border-[#60A5FA] bg-[#60A5FA]/20 text-white shadow-[0_10px_28px_-10px_rgba(37,99,235,0.65)]"
+                          : "border-[rgba(148,163,184,0.16)] bg-[#070F1F] text-[#9FB2CC] hover:border-[#60A5FA]/40 hover:text-white"
                       }`}
                     >
                       <span style={{ color: info.color }}>{info.label}</span>{" "}
@@ -267,7 +267,7 @@ export function QuantumCircuitLab() {
               </div>
 
               {selectedGate === "CNOT" && numQubits >= 2 && (
-                <div className="flex items-center gap-2 text-xs text-[#A5B4C5] pt-1">
+                <div className="flex items-center gap-2 text-xs text-[#9FB2CC] pt-1">
                   <span>CNOT Control Qubit:</span>
                   {Array.from({ length: numQubits }, (_, i) => (
                     <button
@@ -277,13 +277,13 @@ export function QuantumCircuitLab() {
                       className={`rounded-md px-2 py-0.5 font-mono text-[11px] border ${
                         cnotControl === i
                           ? "border-[#F59E0B] bg-[#F59E0B]/20 text-[#FDE68A]"
-                          : "border-[rgba(148,163,184,0.16)] bg-[#0D131D] text-[#A5B4C5]"
+                          : "border-[rgba(148,163,184,0.16)] bg-[#060D1B] text-[#9FB2CC]"
                       }`}
                     >
                       q{i}
                     </button>
                   ))}
-                  <span className="text-[11px] text-[#718096]">(click target wire slot)</span>
+                  <span className="text-[11px] text-[#7589A6]">(click target wire slot)</span>
                 </div>
               )}
 
@@ -293,7 +293,7 @@ export function QuantumCircuitLab() {
             </div>
 
             {/* Quantum Wires Grid */}
-            <div className="overflow-x-auto rounded-2xl bg-[#0D131D] border border-[rgba(148,163,184,0.14)] p-4">
+            <div className="overflow-x-auto rounded-2xl bg-[#060D1B] border border-[rgba(148,163,184,0.14)] p-4">
               <div className="min-w-[460px] space-y-3">
                 {Array.from({ length: numQubits }, (_, q) => (
                   <div key={q} className="relative flex items-center">
@@ -302,8 +302,8 @@ export function QuantumCircuitLab() {
                       onClick={() => setSelectedBlochQubit(q)}
                       className={`w-16 shrink-0 text-left font-mono text-xs transition-colors ${
                         selectedBlochQubit === q
-                          ? "text-[#00D4AA] font-bold"
-                          : "text-[#A5B4C5] hover:text-white"
+                          ? "text-[#60A5FA] font-bold"
+                          : "text-[#9FB2CC] hover:text-white"
                       }`}
                     >
                       q{q} |0⟩
@@ -325,11 +325,11 @@ export function QuantumCircuitLab() {
                             type="button"
                             onClick={() => handlePlaceGate(q, s)}
                             aria-label={`Qubit ${q}, step ${s + 1}${targetGate ? `, ${targetGate.type} gate` : ""}`}
-                            className="relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-xl transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#00D4AA]/60"
+                            className="relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-xl transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60"
                           >
                             {targetGate ? (
                               targetGate.type === "CNOT" ? (
-                                <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#F59E0B] bg-[#0D131D] text-base font-bold text-[#F59E0B]">
+                                <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#F59E0B] bg-[#060D1B] text-base font-bold text-[#F59E0B]">
                                   ⊕
                                 </div>
                               ) : (
@@ -346,7 +346,7 @@ export function QuantumCircuitLab() {
                             ) : controlGate ? (
                               <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F59E0B] shadow-[0_0_12px_rgba(245,158,11,0.6)]" />
                             ) : (
-                              <div className="h-7 w-7 rounded-lg border border-dashed border-[rgba(148,163,184,0.2)] bg-[#101722]/70 hover:border-[#00D4AA]/60 hover:bg-[#00D4AA]/10" />
+                              <div className="h-7 w-7 rounded-lg border border-dashed border-[rgba(148,163,184,0.2)] bg-[#070F1F]/70 hover:border-[#60A5FA]/60 hover:bg-[#60A5FA]/10" />
                             )}
                           </button>
                         );
@@ -359,13 +359,13 @@ export function QuantumCircuitLab() {
 
             {/* Run Measurement Controls */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-2 text-xs text-[#A5B4C5]">
+              <div className="flex items-center gap-2 text-xs text-[#9FB2CC]">
                 <label htmlFor="shots-select">Simulated Shots:</label>
                 <select
                   id="shots-select"
                   value={shots}
                   onChange={(e) => setShots(Number(e.target.value))}
-                  className="rounded-lg bg-[#0D131D] border border-[rgba(148,163,184,0.18)] px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#00D4AA]"
+                  className="rounded-lg bg-[#060D1B] border border-[rgba(148,163,184,0.18)] px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#60A5FA]"
                 >
                   {[128, 512, 1024, 4096].map((n) => (
                     <option key={n} value={n}>{n}</option>
@@ -396,14 +396,14 @@ export function QuantumCircuitLab() {
                 </Button>
               </div>
               {saveFeedback && (
-                <p className="text-xs text-[#00D4AA]">{saveFeedback}</p>
+                <p className="text-xs text-[#60A5FA]">{saveFeedback}</p>
               )}
               {savedCircuits.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {savedCircuits.map((sc) => (
                     <div
                       key={sc.id}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(148,163,184,0.16)] bg-[#101722] px-2.5 py-1 text-[11px]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(148,163,184,0.16)] bg-[#070F1F] px-2.5 py-1 text-[11px]"
                     >
                       <button
                         type="button"
@@ -412,15 +412,15 @@ export function QuantumCircuitLab() {
                           setGates(sc.gates);
                           setMeasurement(null);
                         }}
-                        className="inline-flex items-center gap-1 text-[#A5B4C5] hover:text-white"
+                        className="inline-flex items-center gap-1 text-[#9FB2CC] hover:text-white"
                       >
-                        <FolderOpen className="h-3 w-3 text-[#00D4AA]" />
+                        <FolderOpen className="h-3 w-3 text-[#60A5FA]" />
                         {sc.name} ({sc.numQubits}q)
                       </button>
                       <button
                         type="button"
                         onClick={() => deleteCircuit(sc.id)}
-                        className="text-[#718096] hover:text-[#FCA5A5]"
+                        className="text-[#7589A6] hover:text-[#FCA5A5]"
                         aria-label={`Delete ${sc.name}`}
                       >
                         <Trash2 className="h-3 w-3" />
@@ -446,8 +446,8 @@ export function QuantumCircuitLab() {
                     onClick={() => setSelectedBlochQubit(i)}
                     className={`rounded-md px-2 py-0.5 text-[11px] font-mono border ${
                       selectedBlochQubit === i
-                        ? "border-[#00D4AA] bg-[#00D4AA]/15 text-[#00D4AA]"
-                        : "border-[rgba(148,163,184,0.14)] text-[#718096] hover:text-white"
+                        ? "border-[#60A5FA] bg-[#60A5FA]/15 text-[#60A5FA]"
+                        : "border-[rgba(148,163,184,0.14)] text-[#7589A6] hover:text-white"
                     }`}
                   >
                     q{i}
@@ -464,21 +464,21 @@ export function QuantumCircuitLab() {
 
             {/* Single-qubit marginal probabilities */}
             <div className="mt-4 pt-3 border-t border-[rgba(148,163,184,0.12)] space-y-2 text-xs">
-              <div className="text-[11px] font-medium text-[#A5B4C5]">
+              <div className="text-[11px] font-medium text-[#9FB2CC]">
                 Marginal Measurement (q{selectedBlochQubit})
               </div>
               {(() => {
                 const qp = simResult.qubitProbabilities[Math.min(selectedBlochQubit, numQubits - 1)];
                 return (
                   <div className="grid grid-cols-2 gap-2 font-mono">
-                    <div className="rounded-lg bg-[#0D131D] p-2 border border-[rgba(148,163,184,0.12)]">
-                      <div className="text-[10px] text-[#718096]">P(|0⟩)</div>
-                      <div className="text-sm font-bold text-[#00D4AA]">
+                    <div className="rounded-lg bg-[#060D1B] p-2 border border-[rgba(148,163,184,0.12)]">
+                      <div className="text-[10px] text-[#7589A6]">P(|0⟩)</div>
+                      <div className="text-sm font-bold text-[#60A5FA]">
                         {(qp.p0 * 100).toFixed(1)}%
                       </div>
                     </div>
-                    <div className="rounded-lg bg-[#0D131D] p-2 border border-[rgba(148,163,184,0.12)]">
-                      <div className="text-[10px] text-[#718096]">P(|1⟩)</div>
+                    <div className="rounded-lg bg-[#060D1B] p-2 border border-[rgba(148,163,184,0.12)]">
+                      <div className="text-[10px] text-[#7589A6]">P(|1⟩)</div>
                       <div className="text-sm font-bold text-[#6366F1]">
                         {(qp.p1 * 100).toFixed(1)}%
                       </div>
@@ -509,18 +509,18 @@ export function QuantumCircuitLab() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
                 <CartesianGrid stroke="rgba(148,163,184,0.1)" vertical={false} />
-                <XAxis dataKey="state" stroke="#718096" fontSize={11} />
-                <YAxis stroke="#718096" fontSize={11} unit="%" domain={[0, 100]} />
+                <XAxis dataKey="state" stroke="#7589A6" fontSize={11} />
+                <YAxis stroke="#7589A6" fontSize={11} unit="%" domain={[0, 100]} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#101722",
+                    backgroundColor: "#070F1F",
                     borderColor: "rgba(148,163,184,0.2)",
                     borderRadius: "12px",
                     fontSize: "12px",
                     color: "#FFFFFF",
                   }}
                 />
-                <Bar dataKey="theoretical" name="Theoretical %" fill="#00D4AA" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="theoretical" name="Theoretical %" fill="#60A5FA" radius={[6, 6, 0, 0]} />
                 {measurement && (
                   <Bar dataKey="measured" name="Measured %" fill="#6366F1" radius={[6, 6, 0, 0]} />
                 )}
@@ -540,11 +540,11 @@ export function QuantumCircuitLab() {
             {simResult.probabilities.filter((p) => p.probability > 1e-6).map((p) => (
               <div
                 key={p.label}
-                className="flex items-center justify-between rounded-lg bg-[#0D131D] border border-[rgba(148,163,184,0.1)] px-3 py-2"
+                className="flex items-center justify-between rounded-lg bg-[#060D1B] border border-[rgba(148,163,184,0.1)] px-3 py-2"
               >
-                <span className="text-[#00D4AA] font-semibold">{p.label}</span>
+                <span className="text-[#60A5FA] font-semibold">{p.label}</span>
                 <span className="text-white">{formatAmplitude(p.amplitude)}</span>
-                <span className="text-[#A5B4C5]">{(p.probability * 100).toFixed(1)}%</span>
+                <span className="text-[#9FB2CC]">{(p.probability * 100).toFixed(1)}%</span>
               </div>
             ))}
           </CardContent>

@@ -450,7 +450,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-2 text-[#A5B4C5] hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-2 text-[#9FB2CC] hover:bg-white/10 hover:text-white"
                 aria-label="Close navigation menu"
               >
                 <X className="h-5 w-5" />
@@ -469,7 +469,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium",
                       active
                         ? "bg-[#2563EB]/20 text-white"
-                        : "text-[#A5B4C5] hover:bg-white/5 hover:text-white"
+                        : "text-[#9FB2CC] hover:bg-white/5 hover:text-white"
                     )}
                   >
                     <Icon

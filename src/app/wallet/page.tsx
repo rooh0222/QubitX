@@ -41,7 +41,7 @@ export default function WalletPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white">Wallet</h1>
-          <p className="text-sm text-[#A5B4C5]">
+          <p className="text-sm text-[#9FB2CC]">
             Manage your connected QMS Testnet account, balances, and network registration.
           </p>
         </div>
@@ -71,12 +71,12 @@ export default function WalletPage() {
 
       {!wallet.isConnected ? (
         <Card className="p-10 text-center space-y-4">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#00D4AA]/12 text-[#00D4AA]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#60A5FA]/12 text-[#60A5FA]">
             <Wallet className="h-7 w-7" />
           </div>
           <div className="space-y-1 max-w-md mx-auto">
             <h2 className="text-lg font-semibold text-white">Connect an EVM Wallet</h2>
-            <p className="text-xs text-[#A5B4C5] leading-relaxed">
+            <p className="text-xs text-[#9FB2CC] leading-relaxed">
               Connect MetaMask, Rabby, or any EIP-1193/EIP-6963 browser wallet. QubitX never asks for your seed phrase or private keys.
             </p>
           </div>
@@ -102,14 +102,14 @@ export default function WalletPage() {
                   </Badge>
                 </div>
                 {wallet.balanceUpdatedAt && (
-                  <span className="text-[11px] text-[#718096]">
+                  <span className="text-[11px] text-[#7589A6]">
                     Updated {new Date(wallet.balanceUpdatedAt).toLocaleTimeString()}
                   </span>
                 )}
               </div>
 
               <div>
-                <p className="text-xs text-[#A5B4C5]">Native Balance</p>
+                <p className="text-xs text-[#9FB2CC]">Native Balance</p>
                 <div className="flex items-center gap-3 text-3xl sm:text-4xl font-bold font-mono text-white mt-1.5">
                   <TokenIcon symbol="QMS" size={34} />
                   <span>
@@ -120,13 +120,13 @@ export default function WalletPage() {
                 {wallet.balanceError && (
                   <p className="text-xs text-[#FCA5A5] mt-1">{wallet.balanceError}</p>
                 )}
-                <p className="text-xs text-[#718096] mt-1">
+                <p className="text-xs text-[#7589A6] mt-1">
                   Fiat value unavailable (no verified price oracle configured).
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.12)] p-3.5">
-                <div className="text-[11px] text-[#718096] mb-1">Full Wallet Address</div>
+              <div className="rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.12)] p-3.5">
+                <div className="text-[11px] text-[#7589A6] mb-1">Full Wallet Address</div>
                 <div className="flex items-center justify-between gap-3">
                   <code className="font-mono text-xs sm:text-sm text-white break-all">
                     {wallet.address}
@@ -183,16 +183,16 @@ export default function WalletPage() {
               </CardTitle>
               <CardDescription>Signature layer transparency</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3 text-xs text-[#A5B4C5] leading-relaxed">
+            <CardContent className="space-y-3 text-xs text-[#9FB2CC] leading-relaxed">
               <p>
                 Your connected EVM wallet signs user transactions using classical{" "}
                 <strong className="text-white">secp256k1 ECDSA</strong>.
               </p>
               <p>
                 While QMS Testnet protects block finality with hybrid{" "}
-                <strong className="text-[#00D4AA]">ML-DSA-44 + Ed25519</strong>, ordinary EOA accounts are <strong className="text-[#FDE68A]">not yet post-quantum resistant</strong>.
+                <strong className="text-[#60A5FA]">ML-DSA-44 + Ed25519</strong>, ordinary EOA accounts are <strong className="text-[#FDE68A]">not yet post-quantum resistant</strong>.
               </p>
-              <Link href="/security" className="inline-block text-[#00D4AA] font-medium hover:underline">
+              <Link href="/security" className="inline-block text-[#60A5FA] font-medium hover:underline">
                 Explore Quantum Security Center →
               </Link>
             </CardContent>

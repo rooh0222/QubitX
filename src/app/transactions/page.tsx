@@ -20,6 +20,7 @@ import { getExplorerAddressUrl, getExplorerTxUrl } from "@/lib/blockchain/qms-ch
 import { formatQms, formatTimestamp, shortenAddress, shortenHash } from "@/lib/utils";
 import { ConnectWalletButton } from "@/components/wallet/wallet-controls";
 import { Button } from "@/components/ui/button";
+import { TokenIcon } from "@/components/ui/asset-icons";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Skeleton } from "@/components/ui/primitives";
 
 export default function TransactionsPage() {
@@ -90,8 +91,11 @@ export default function TransactionsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Transactions</h1>
-          <p className="text-sm text-[#A5B4C5]">
+          <h1 className="text-2xl font-bold tracking-[-0.03em] text-white flex items-center gap-2.5">
+            <TokenIcon symbol="QMS" size={26} />
+            Transactions
+          </h1>
+          <p className="text-sm text-[#9FB2CC] mt-1">
             Real on-chain history queried from QMSScan (Blockscout-compatible API).
           </p>
         </div>
@@ -121,10 +125,10 @@ export default function TransactionsPage() {
 
       {!wallet.isConnected ? (
         <Card className="p-10 text-center space-y-4">
-          <Wallet className="h-10 w-10 text-[#00D4AA] mx-auto" />
+          <Wallet className="h-10 w-10 text-[#60A5FA] mx-auto" />
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-white">Connect Your Wallet</h2>
-            <p className="text-xs text-[#A5B4C5]">
+            <p className="text-xs text-[#9FB2CC]">
               Historical transactions are never fabricated. Connect your wallet to query QMSScan.
             </p>
           </div>
@@ -150,8 +154,8 @@ export default function TransactionsPage() {
                     onClick={() => setFilter(f)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
                       filter === f
-                        ? "bg-[#00D4AA]/15 text-[#00D4AA] border border-[#00D4AA]/35"
-                        : "bg-[#101722] text-[#A5B4C5] border border-[rgba(148,163,184,0.14)] hover:text-white"
+                        ? "bg-[#60A5FA]/15 text-[#60A5FA] border border-[#60A5FA]/35"
+                        : "bg-[#070F1F] text-[#9FB2CC] border border-[rgba(148,163,184,0.14)] hover:text-white"
                     }`}
                   >
                     {f}
@@ -160,7 +164,7 @@ export default function TransactionsPage() {
               </div>
             </div>
             <div className="relative">
-              <Search className="h-4 w-4 text-[#718096] absolute left-3.5 top-3" />
+              <Search className="h-4 w-4 text-[#7589A6] absolute left-3.5 top-3" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -187,21 +191,21 @@ export default function TransactionsPage() {
                     href={getExplorerAddressUrl(wallet.address!)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#00D4AA] hover:underline"
+                    className="inline-flex items-center gap-1 text-[#60A5FA] hover:underline"
                   >
                     View transactions directly on QMSScan <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
               </div>
             ) : filtered.length === 0 ? (
-              <div className="rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-8 text-center text-xs text-[#A5B4C5]">
+              <div className="rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-8 text-center text-xs text-[#9FB2CC]">
                 No matching transactions found.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[rgba(148,163,184,0.12)] text-[#718096]">
+                    <tr className="border-b border-[rgba(148,163,184,0.12)] text-[#7589A6]">
                       <th className="py-2.5 pr-3 font-medium">Type</th>
                       <th className="py-2.5 px-3 font-medium">Tx Hash</th>
                       <th className="py-2.5 px-3 font-medium">From / To</th>
@@ -215,7 +219,7 @@ export default function TransactionsPage() {
                     {filtered.map((tx) => {
                       const isOut = tx.from.toLowerCase() === wallet.address?.toLowerCase();
                       return (
-                        <tr key={tx.hash} className="hover:bg-[#1B2633]/40 transition-colors">
+                        <tr key={tx.hash} className="hover:bg-[#13223D]/40 transition-colors">
                           <td className="py-3 pr-3">
                             <span className="inline-flex items-center gap-1.5 font-medium text-white">
                               {isOut ? (
@@ -229,19 +233,22 @@ export default function TransactionsPage() {
                           <td className="py-3 px-3 font-mono">
                             <Link
                               href={`/explorer/tx/${tx.hash}`}
-                              className="text-[#00D4AA] hover:underline"
+                              className="text-[#60A5FA] hover:underline"
                             >
                               {shortenHash(tx.hash, 5)}
                             </Link>
                           </td>
-                          <td className="py-3 px-3 font-mono text-[#A5B4C5]">
+                          <td className="py-3 px-3 font-mono text-[#9FB2CC]">
                             <div>{shortenAddress(tx.from, 4)}</div>
-                            <div className="text-[#718096]">
+                            <div className="text-[#7589A6]">
                               → {tx.to ? shortenAddress(tx.to, 4) : "Contract Create"}
                             </div>
                           </td>
                           <td className="py-3 px-3 font-mono font-semibold text-white whitespace-nowrap">
-                            {formatQms(tx.value, 5)} QMS
+                            <span className="inline-flex items-center gap-1.5">
+                              <TokenIcon symbol="QMS" size={14} />
+                              {formatQms(tx.value, 5)} QMS
+                            </span>
                           </td>
                           <td className="py-3 px-3">
                             <Badge
@@ -258,7 +265,7 @@ export default function TransactionsPage() {
                               {tx.status}
                             </Badge>
                           </td>
-                          <td className="py-3 px-3 text-[#718096] hidden md:table-cell whitespace-nowrap">
+                          <td className="py-3 px-3 text-[#7589A6] hidden md:table-cell whitespace-nowrap">
                             {formatTimestamp(tx.timestamp)}
                           </td>
                           <td className="py-3 pl-3 text-right">
@@ -266,7 +273,7 @@ export default function TransactionsPage() {
                               href={getExplorerTxUrl(tx.hash)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#00D4AA] hover:underline"
+                              className="inline-flex items-center gap-1 text-[#60A5FA] hover:underline"
                             >
                               Scan <ExternalLink className="h-3 w-3" />
                             </a>

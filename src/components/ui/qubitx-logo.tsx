@@ -25,7 +25,7 @@ export function QubitXLogo({
         <img
           src="/qubitx-logo.png"
           alt="QubitX logo"
-          className="h-full w-full object-contain drop-shadow-[0_0_10px_rgba(0,212,170,0.35)]"
+          className="h-full w-full object-contain drop-shadow-[0_0_10px_rgba(59,130,246,0.35)]"
         />
       </div>
       {showText && (

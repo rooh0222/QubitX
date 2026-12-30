@@ -47,17 +47,17 @@ export default function ReceivePage() {
           <TokenIcon symbol="QMS" size={26} />
           Receive QMS
         </h1>
-        <p className="text-sm text-[#A5B4C5] mt-1">
+        <p className="text-sm text-[#9FB2CC] mt-1">
           Scan or copy your address to receive native QMS on QMS Testnet (Chain ID {QMS_TESTNET_CHAIN_ID}).
         </p>
       </div>
 
       {!wallet.isConnected || !wallet.address ? (
         <Card className="p-10 text-center space-y-4">
-          <Wallet className="h-10 w-10 text-[#00D4AA] mx-auto" />
+          <Wallet className="h-10 w-10 text-[#60A5FA] mx-auto" />
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-white">Connect Your Wallet</h2>
-            <p className="text-xs text-[#A5B4C5]">
+            <p className="text-xs text-[#9FB2CC]">
               Connect a wallet to display its QR code and receiving address.
             </p>
           </div>
@@ -78,17 +78,17 @@ export default function ReceivePage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center space-y-5">
-            <div className="rounded-2xl bg-white p-4 shadow-glow-emerald">
+            <div className="rounded-2xl bg-white p-4 shadow-[0_10px_28px_-10px_rgba(37,99,235,0.65)]">
               <QRCodeSVG
                 value={wallet.address}
                 size={196}
                 level="M"
                 bgColor="#FFFFFF"
-                fgColor="#090D14"
+                fgColor="#050A14"
               />
             </div>
 
-            <div className="w-full rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.14)] p-3.5 text-center">
+            <div className="w-full rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.14)] p-3.5 text-center">
               <code className="font-mono text-xs sm:text-sm text-white break-all select-all">
                 {wallet.address}
               </code>
@@ -109,16 +109,16 @@ export default function ReceivePage() {
               <p className="text-xs text-[#10B981]">{sharedMsg}</p>
             )}
 
-            <div className="w-full rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-3.5 flex items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-[#A5B4C5]">
-                <Download className="h-4 w-4 text-[#00D4AA]" />
+            <div className="w-full rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-3.5 flex items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-[#9FB2CC]">
+                <Download className="h-4 w-4 text-[#60A5FA]" />
                 <span>Need testnet QMS tokens?</span>
               </div>
               <a
                 href={QMS_OFFICIAL_ENDPOINTS.faucetUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#00D4AA] font-medium hover:underline inline-flex items-center gap-1"
+                className="text-[#60A5FA] font-medium hover:underline inline-flex items-center gap-1"
               >
                 Open Faucet <ExternalLink className="h-3 w-3" />
               </a>

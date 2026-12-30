@@ -29,7 +29,7 @@ export default function BlockDetailPage() {
       <div className="flex items-center justify-between gap-3">
         <Link
           href="/explorer"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A5B4C5] hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs text-[#9FB2CC] hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Explorer
         </Link>
@@ -38,7 +38,7 @@ export default function BlockDetailPage() {
             href={getExplorerBlockUrl(block.number)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-[#00D4AA] hover:underline"
+            className="inline-flex items-center gap-1 text-xs text-[#60A5FA] hover:underline"
           >
             View on QMSScan <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -87,7 +87,7 @@ export default function BlockDetailPage() {
                 ["Data Source", block.source],
               ].map(([label, value]) => (
                 <div key={label} className="grid grid-cols-1 sm:grid-cols-3 gap-1 py-2.5">
-                  <span className="text-[#718096]">{label}</span>
+                  <span className="text-[#7589A6]">{label}</span>
                   <span className="sm:col-span-2 font-mono text-white break-all">{value}</span>
                 </div>
               ))}
@@ -100,15 +100,15 @@ export default function BlockDetailPage() {
             </CardHeader>
             <CardContent>
               {!block.transactions?.length ? (
-                <p className="text-xs text-[#718096]">No transactions in this block.</p>
+                <p className="text-xs text-[#7589A6]">No transactions in this block.</p>
               ) : (
                 <div className="divide-y divide-[rgba(148,163,184,0.08)] text-xs font-mono">
                   {block.transactions.map((tx) => (
                     <div key={tx.hash} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
-                      <Link href={`/explorer/tx/${tx.hash}`} className="text-[#00D4AA] hover:underline">
+                      <Link href={`/explorer/tx/${tx.hash}`} className="text-[#60A5FA] hover:underline">
                         {shortenHash(tx.hash, 8)}
                       </Link>
-                      <span className="text-[#A5B4C5]">
+                      <span className="text-[#9FB2CC]">
                         {shortenAddress(tx.from, 4)} → {tx.to ? shortenAddress(tx.to, 4) : "Contract"}
                       </span>
                       <span className="text-white">{formatQms(tx.value, 5)} QMS</span>

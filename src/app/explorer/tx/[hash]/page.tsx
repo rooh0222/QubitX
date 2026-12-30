@@ -29,7 +29,7 @@ export default function TxDetailPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/explorer"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A5B4C5] hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs text-[#9FB2CC] hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Explorer
         </Link>
@@ -38,7 +38,7 @@ export default function TxDetailPage() {
             href={getExplorerTxUrl(tx.hash)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-[#00D4AA] hover:underline"
+            className="inline-flex items-center gap-1 text-xs text-[#60A5FA] hover:underline"
           >
             View on QMSScan <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -97,7 +97,7 @@ export default function TxDetailPage() {
               ["Method / Input", tx.method ?? "—"],
             ].map(([label, value]) => (
               <div key={label} className="grid grid-cols-1 sm:grid-cols-3 gap-1 py-2.5">
-                <span className="text-[#718096]">{label}</span>
+                <span className="text-[#7589A6]">{label}</span>
                 <span className="sm:col-span-2 font-mono text-white break-all">{value}</span>
               </div>
             ))}

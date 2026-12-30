@@ -30,7 +30,7 @@ export const QMS_SWAP_TOKENS: SwapToken[] = [
     decimals: 18,
     isNative: true,
     verified: true,
-    accent: "#00D4AA",
+    accent: "#60A5FA",
   },
   {
     symbol: "WQMS",
@@ -38,7 +38,7 @@ export const QMS_SWAP_TOKENS: SwapToken[] = [
     address: "0x9AA510295aC664A3d5A3182a3eFe959DE2B12c34",
     decimals: 18,
     verified: true,
-    accent: "#14B8A6",
+    accent: "#3B82F6",
   },
   {
     symbol: "USDC",

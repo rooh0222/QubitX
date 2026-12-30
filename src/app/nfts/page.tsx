@@ -30,10 +30,10 @@ export default function NftsPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <ImageIcon className="h-6 w-6 text-[#00D4AA]" />
+            <ImageIcon className="h-6 w-6 text-[#60A5FA]" />
             NFT Hub
           </h1>
-          <p className="text-sm text-[#A5B4C5]">
+          <p className="text-sm text-[#9FB2CC]">
             Live ERC-721 collectibles fetched from QMSScan on QMS Testnet.
           </p>
         </div>
@@ -51,8 +51,8 @@ export default function NftsPage() {
         <CardContent>
           {!wallet.isConnected ? (
             <div className="p-8 text-center space-y-3">
-              <Wallet className="h-9 w-9 text-[#00D4AA] mx-auto" />
-              <p className="text-xs text-[#A5B4C5]">Connect MetaMask or Rabby to view your ERC-721 NFTs.</p>
+              <Wallet className="h-9 w-9 text-[#60A5FA] mx-auto" />
+              <p className="text-xs text-[#9FB2CC]">Connect MetaMask or Rabby to view your ERC-721 NFTs.</p>
               <div className="flex justify-center">
                 <ConnectWalletButton />
               </div>
@@ -64,7 +64,7 @@ export default function NftsPage() {
           ) : !nftQuery.data?.available ? (
             <p className="text-xs text-[#FDE68A]">QMSScan NFT API is temporarily unavailable.</p>
           ) : nftQuery.data.nfts.length === 0 ? (
-            <div className="rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-8 text-center text-xs text-[#A5B4C5]">
+            <div className="rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-8 text-center text-xs text-[#9FB2CC]">
               No ERC-721 NFTs held by this address on QMS Testnet.
             </div>
           ) : (
@@ -72,25 +72,25 @@ export default function NftsPage() {
               {nftQuery.data.nfts.map((nft) => (
                 <div
                   key={`${nft.tokenAddress}-${nft.tokenId}`}
-                  className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#101722] overflow-hidden"
+                  className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#070F1F] overflow-hidden"
                 >
-                  <div className="aspect-square bg-[#0D131D] flex items-center justify-center overflow-hidden">
+                  <div className="aspect-square bg-[#060D1B] flex items-center justify-center overflow-hidden">
                     {nft.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={nft.imageUrl} alt={nft.name ?? `${nft.collectionName} #${nft.tokenId}`} className="w-full h-full object-cover" />
                     ) : (
-                      <Sparkles className="h-8 w-8 text-[#00D4AA]/50" />
+                      <Sparkles className="h-8 w-8 text-[#60A5FA]/50" />
                     )}
                   </div>
                   <div className="p-3 space-y-1 text-xs">
                     <div className="font-semibold text-white truncate">{nft.name ?? `${nft.collectionName} #${nft.tokenId}`}</div>
-                    <div className="flex items-center justify-between text-[11px] text-[#718096]">
+                    <div className="flex items-center justify-between text-[11px] text-[#7589A6]">
                       <span>{nft.symbol}</span>
                       <a
                         href={getExplorerAddressUrl(nft.tokenAddress)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#00D4AA] hover:underline inline-flex items-center gap-0.5"
+                        className="text-[#60A5FA] hover:underline inline-flex items-center gap-0.5"
                       >
                         Scan <ExternalLink className="h-2.5 w-2.5" />
                       </a>
@@ -115,7 +115,7 @@ export default function NftsPage() {
               {[1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full" />)}
             </div>
           ) : !collectionsQuery.data?.available ? (
-            <p className="text-xs text-[#718096]">Collection index unavailable.</p>
+            <p className="text-xs text-[#7589A6]">Collection index unavailable.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {collectionsQuery.data.collections.map((c) => (
@@ -124,15 +124,15 @@ export default function NftsPage() {
                   href={getExplorerAddressUrl(c.address)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#101722] p-4 hover:border-[#00D4AA]/40 transition-colors flex items-center justify-between gap-3"
+                  className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#070F1F] p-4 hover:border-[#60A5FA]/40 transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-white truncate">{c.name}</div>
-                    <div className="text-[11px] text-[#718096] font-mono">
+                    <div className="text-[11px] text-[#7589A6] font-mono">
                       {c.symbol} · {c.holdersCount ?? "—"} holders
                     </div>
                   </div>
-                  <ExternalLink className="h-4 w-4 text-[#00D4AA] shrink-0" />
+                  <ExternalLink className="h-4 w-4 text-[#60A5FA] shrink-0" />
                 </a>
               ))}
             </div>

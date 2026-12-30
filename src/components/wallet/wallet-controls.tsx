@@ -118,7 +118,7 @@ export function ConnectWalletButton({
             ? "bg-[#E2E8F0] rounded-none"
             : variant === "nav-dark"
               ? "bg-white/10 rounded-none"
-              : "bg-[#151C27] border border-[rgba(148,163,184,0.14)] rounded-xl"
+              : "bg-[#0B1528] border border-[rgba(148,163,184,0.14)] rounded-xl"
         )}
       />
     );

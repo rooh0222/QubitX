@@ -61,7 +61,7 @@ export default function ContactsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-white">Contacts</h1>
-        <p className="text-sm text-[#A5B4C5]">
+        <p className="text-sm text-[#9FB2CC]">
           Save validated EVM addresses locally in your browser. Never store private keys or sensitive notes.
         </p>
       </div>
@@ -77,7 +77,7 @@ export default function ContactsPage() {
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="space-y-1">
-                <label htmlFor="contact-name" className="text-xs font-medium text-[#A5B4C5]">
+                <label htmlFor="contact-name" className="text-xs font-medium text-[#9FB2CC]">
                   Name
                 </label>
                 <Input
@@ -88,7 +88,7 @@ export default function ContactsPage() {
                 />
               </div>
               <div className="space-y-1">
-                <label htmlFor="contact-address" className="text-xs font-medium text-[#A5B4C5]">
+                <label htmlFor="contact-address" className="text-xs font-medium text-[#9FB2CC]">
                   Address
                 </label>
                 <Input
@@ -100,7 +100,7 @@ export default function ContactsPage() {
                 />
               </div>
               <div className="space-y-1">
-                <label htmlFor="contact-note" className="text-xs font-medium text-[#A5B4C5]">
+                <label htmlFor="contact-note" className="text-xs font-medium text-[#9FB2CC]">
                   Note (Optional)
                 </label>
                 <Input
@@ -135,7 +135,7 @@ export default function ContactsPage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#00D4AA]" />
+              <Users className="h-4 w-4 text-[#60A5FA]" />
               Saved Addresses ({contacts.length})
             </CardTitle>
             <CardDescription>
@@ -144,7 +144,7 @@ export default function ContactsPage() {
           </CardHeader>
           <CardContent>
             {contacts.length === 0 ? (
-              <div className="rounded-xl bg-[#101722] border border-[rgba(148,163,184,0.12)] p-8 text-center text-xs text-[#A5B4C5]">
+              <div className="rounded-xl bg-[#070F1F] border border-[rgba(148,163,184,0.12)] p-8 text-center text-xs text-[#9FB2CC]">
                 No contacts saved yet. Add an address to quickly select recipients when sending QMS.
               </div>
             ) : (
@@ -152,14 +152,14 @@ export default function ContactsPage() {
                 {contacts.map((c) => (
                   <div
                     key={c.id}
-                    className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#101722] p-3.5"
+                    className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#070F1F] p-3.5"
                   >
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-white">{c.name}</div>
-                      <div className="font-mono text-xs text-[#00D4AA] truncate">
+                      <div className="font-mono text-xs text-[#60A5FA] truncate">
                         {shortenAddress(c.address, 8)}
                       </div>
-                      {c.note && <div className="text-[11px] text-[#718096] mt-0.5">{c.note}</div>}
+                      {c.note && <div className="text-[11px] text-[#7589A6] mt-0.5">{c.note}</div>}
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <Button

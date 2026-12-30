@@ -66,13 +66,13 @@ export const GATE_INFO: Record<QuantumGateOp["type"], GateMetadata> = {
     label: "H",
     name: "Hadamard",
     description: "Creates equal superposition from |0⟩ or |1⟩.",
-    color: "#00D4AA",
+    color: "#60A5FA",
   },
   X: {
     label: "X",
     name: "Pauli-X",
     description: "Bit-flip gate (quantum NOT). Swaps |0⟩ and |1⟩.",
-    color: "#14B8A6",
+    color: "#3B82F6",
   },
   Y: {
     label: "Y",

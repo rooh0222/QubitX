@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  ReceiptText,
   Download,
   Copy,
   Check,
@@ -19,6 +18,7 @@ import { formatGwei, formatQms, formatTimestamp, shortenAddress, shortenHash } f
 import type { ExplorerTransaction } from "@/types";
 import { ConnectWalletButton } from "@/components/wallet/wallet-controls";
 import { Button } from "@/components/ui/button";
+import { TokenIcon } from "@/components/ui/asset-icons";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Skeleton } from "@/components/ui/primitives";
 
 function buildReceiptText(tx: ExplorerTransaction): string {
@@ -92,11 +92,11 @@ export default function ReceiptsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-          <ReceiptText className="h-6 w-6 text-[#00D4AA]" />
+        <h1 className="text-2xl font-bold tracking-[-0.03em] text-white flex items-center gap-2.5">
+          <TokenIcon symbol="QMS" size={26} />
           Receipt Vault
         </h1>
-        <p className="text-sm text-[#A5B4C5]">
+        <p className="text-sm text-[#9FB2CC] mt-1">
           Exportable, printable on-chain payment receipts generated directly from verified QMS Testnet transactions.
         </p>
       </div>
@@ -105,7 +105,7 @@ export default function ReceiptsPage() {
       <form onSubmit={handleLookup} className="space-y-1.5 max-w-2xl">
         <div className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="h-4 w-4 text-[#718096] absolute left-3.5 top-3" />
+            <Search className="h-4 w-4 text-[#7589A6] absolute left-3.5 top-3" />
             <Input
               value={lookupHash}
               onChange={(e) => setLookupHash(e.target.value)}
@@ -130,8 +130,8 @@ export default function ReceiptsPage() {
           <CardContent className="space-y-2 max-h-[460px] overflow-y-auto">
             {!wallet.isConnected ? (
               <div className="p-4 text-center space-y-3">
-                <Wallet className="h-8 w-8 text-[#00D4AA] mx-auto" />
-                <p className="text-xs text-[#A5B4C5]">Connect wallet to load your receipts, or look up any tx hash above.</p>
+                <Wallet className="h-8 w-8 text-[#60A5FA] mx-auto" />
+                <p className="text-xs text-[#9FB2CC]">Connect wallet to load your receipts, or look up any tx hash above.</p>
                 <div className="flex justify-center">
                   <ConnectWalletButton compact />
                 </div>
@@ -141,7 +141,7 @@ export default function ReceiptsPage() {
                 {[1, 2, 3].map((i) => <Skeleton key={i} className="h-14 w-full" />)}
               </div>
             ) : !txQuery.data?.transactions.length ? (
-              <p className="text-xs text-[#718096] p-4 text-center">
+              <p className="text-xs text-[#7589A6] p-4 text-center">
                 No transactions found for this wallet yet.
               </p>
             ) : (
@@ -154,8 +154,8 @@ export default function ReceiptsPage() {
                     onClick={() => setSelectedTx(tx)}
                     className={`w-full text-left rounded-xl border p-3 transition-all ${
                       isSelected
-                        ? "border-[#00D4AA]/60 bg-[#00D4AA]/10"
-                        : "border-[rgba(148,163,184,0.12)] bg-[#101722] hover:border-[#00D4AA]/30"
+                        ? "border-[#60A5FA]/60 bg-[#60A5FA]/10"
+                        : "border-[rgba(148,163,184,0.12)] bg-[#070F1F] hover:border-[#60A5FA]/30"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs">
@@ -166,7 +166,7 @@ export default function ReceiptsPage() {
                         {tx.status}
                       </Badge>
                     </div>
-                    <div className="flex items-center justify-between mt-1 text-[11px] text-[#718096] font-mono">
+                    <div className="flex items-center justify-between mt-1 text-[11px] text-[#7589A6] font-mono">
                       <span>{formatQms(tx.value, 4)} QMS</span>
                       <span>{tx.blockNumber ? `#${tx.blockNumber.toString()}` : "Pending"}</span>
                     </div>
@@ -203,14 +203,14 @@ export default function ReceiptsPage() {
           </CardHeader>
           <CardContent className="relative z-10">
             {!activeReceipt ? (
-              <div className="rounded-xl bg-[#0D131D] border border-[rgba(148,163,184,0.12)] p-10 text-center text-xs text-[#718096]">
+              <div className="rounded-xl bg-[#060D1B] border border-[rgba(148,163,184,0.12)] p-10 text-center text-xs text-[#7589A6]">
                 Select a transaction or paste any QMS Testnet transaction hash to generate a shareable receipt.
               </div>
             ) : (
-              <div className="rounded-2xl bg-[#0D131D] border border-[rgba(148,163,184,0.16)] p-5 space-y-4">
+              <div className="rounded-2xl bg-[#060D1B] border border-[rgba(148,163,184,0.16)] p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-dashed border-[rgba(148,163,184,0.2)] pb-4">
                   <div>
-                    <div className="text-[11px] uppercase tracking-widest text-[#718096]">Amount</div>
+                    <div className="text-[11px] uppercase tracking-widest text-[#7589A6]">Amount</div>
                     <div className="text-2xl font-bold font-mono text-quantum-gradient">
                       {formatQms(activeReceipt.value, 6)} QMS
                     </div>
@@ -232,21 +232,21 @@ export default function ReceiptsPage() {
                     ["Finality Status", activeReceipt.finalityStatus],
                   ].map(([k, v]) => (
                     <div key={k} className="flex flex-col sm:flex-row sm:justify-between gap-1">
-                      <span className="text-[#718096]">{k}</span>
+                      <span className="text-[#7589A6]">{k}</span>
                       <span className="font-mono text-white break-all sm:text-right">{v}</span>
                     </div>
                   ))}
                 </div>
 
                 <div className="pt-3 border-t border-dashed border-[rgba(148,163,184,0.2)] flex items-center justify-between text-[11px]">
-                  <span className="text-[#718096]">
+                  <span className="text-[#7589A6]">
                     Source: {shortenAddress(activeReceipt.from, 4)} · {activeReceipt.source}
                   </span>
                   <a
                     href={getExplorerTxUrl(activeReceipt.hash)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#00D4AA] hover:underline inline-flex items-center gap-1"
+                    className="text-[#60A5FA] hover:underline inline-flex items-center gap-1"
                   >
                     Verify on QMSScan <ExternalLink className="h-3 w-3" />
                   </a>

@@ -18,7 +18,7 @@ export function QubitXCrest() {
         className="pointer-events-none absolute -inset-4 rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 38% 48%, rgba(0,229,184,0.45) 0%, rgba(14,165,233,0.32) 45%, rgba(168,85,247,0.42) 78%, transparent 100%)",
+            "radial-gradient(circle at 38% 48%, rgba(96,165,250,0.45) 0%, rgba(14,165,233,0.32) 45%, rgba(168,85,247,0.42) 78%, transparent 100%)",
         }}
       />
 
@@ -33,7 +33,7 @@ export function QubitXCrest() {
           scale: { duration: 0.45 },
           y: { duration: 5.5, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="relative z-10 h-full w-full object-contain drop-shadow-[0_0_32px_rgba(0,212,170,0.32)]"
+        className="relative z-10 h-full w-full object-contain drop-shadow-[0_0_32px_rgba(59,130,246,0.32)]"
       />
     </div>
   );

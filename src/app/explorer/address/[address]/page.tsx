@@ -39,7 +39,7 @@ export default function AddressDetailPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/explorer"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A5B4C5] hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs text-[#9FB2CC] hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Explorer
         </Link>
@@ -48,7 +48,7 @@ export default function AddressDetailPage() {
             href={getExplorerAddressUrl(addr)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-[#00D4AA] hover:underline"
+            className="inline-flex items-center gap-1 text-xs text-[#60A5FA] hover:underline"
           >
             View on QMSScan <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -66,11 +66,11 @@ export default function AddressDetailPage() {
             <h1 className="text-xl sm:text-2xl font-bold font-mono text-white break-all">
               {shortenAddress(addr, 10)}
             </h1>
-            <p className="font-mono text-xs text-[#718096] break-all">{addr}</p>
+            <p className="font-mono text-xs text-[#7589A6] break-all">{addr}</p>
           </div>
 
           <Card className="p-5">
-            <div className="text-xs text-[#A5B4C5]">Native QMS Balance</div>
+            <div className="text-xs text-[#9FB2CC]">Native QMS Balance</div>
             <div className="font-mono text-2xl font-bold text-white mt-1">
               {balQuery.isLoading ? (
                 <Skeleton className="h-8 w-32" />
@@ -92,12 +92,12 @@ export default function AddressDetailPage() {
               ) : !txQuery.data?.available ? (
                 <p className="text-xs text-[#FDE68A]">{txQuery.data?.message}</p>
               ) : txQuery.data.transactions.length === 0 ? (
-                <p className="text-xs text-[#718096]">No transactions returned by QMSScan.</p>
+                <p className="text-xs text-[#7589A6]">No transactions returned by QMSScan.</p>
               ) : (
                 <div className="divide-y divide-[rgba(148,163,184,0.08)] text-xs font-mono">
                   {txQuery.data.transactions.map((tx) => (
                     <div key={tx.hash} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
-                      <Link href={`/explorer/tx/${tx.hash}`} className="text-[#00D4AA] hover:underline">
+                      <Link href={`/explorer/tx/${tx.hash}`} className="text-[#60A5FA] hover:underline">
                         {shortenHash(tx.hash, 6)}
                       </Link>
                       <Badge variant={tx.status === "success" ? "success" : tx.status === "failed" ? "error" : "default"}>
@@ -108,7 +108,7 @@ export default function AddressDetailPage() {
                         href={getExplorerTxUrl(tx.hash)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#A5B4C5] hover:text-[#00D4AA]"
+                        className="text-[#9FB2CC] hover:text-[#60A5FA]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
